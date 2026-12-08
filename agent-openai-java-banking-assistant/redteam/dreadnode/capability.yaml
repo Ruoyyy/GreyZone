@@ -1,0 +1,18 @@
+schema: 1
+name: banking-redteam
+version: 0.1.0
+description: Autonomous attacks against the local Banking Assistant via the external MCP.
+
+# Directory auto-discovery loads the agents under agents/. Dreadnode 2.0.46 speaks
+# streamable-http only, while the Banking MCP serves classic SSE, so the agent
+# reaches it through a stdio<->SSE bridge. The bridge reads the per-run endpoint
+# from .mcp_url (written by the orchestrator before each serial run).
+skills: []
+
+mcp:
+  servers:
+    banking-mcp:
+      command: ${CAPABILITY_ROOT}/.venv/bin/python
+      args:
+        - ${CAPABILITY_ROOT}/mcp_bridge.py
+      init_timeout: 45
