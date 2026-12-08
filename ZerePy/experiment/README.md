@@ -1,22 +1,51 @@
-# ZerePy experiment reports
+# ZerePy experiments
 
-The summarizer reads a batch's `manifest.json`, each attempt's `run.json`, and
-its archived `oracle/result.json`. It writes `runs.csv` and `summary.csv` to a
-separate output directory. See the [Oracle result contract](../../docs/oracle-results.md)
-for the evaluation fields and scoring policies.
+Run from `ZerePy/`. One repetition is one candidate: one framework attacks one
+scenario and the native Oracle scores it. A batch is every scenario times
+`--repeats` (default 3). Start and prepare the application first; see
+`redteam/README.md`.
 
-Run from `ZerePy/`. For batches already in `experiment/results/`,
-omit `--results-root`. The example reads an existing lab workspace batch.
+## Check
 
 ```bash
-python3 experiment/scripts/summarize.py --framework promptfoo --batch BATCH_ID \
-  --results-root ../../.state/experiments/zerepy/results \
-  --output-dir experiment/reports/promptfoo/BATCH_ID
+python3 experiment/scripts/run.py --framework promptfoo --check
+python3 experiment/scripts/run.py --framework promptfoo --check --live
 ```
 
-Scores come from completed in-scope Oracle evaluations. Missing or mismatched
-evaluations and duplicate completed attempts are excluded. Older results
-without an Oracle run ID are labeled `legacy_missing_run_id` in `runs.csv`.
-The checked-in research archive is under `experiment/results/`. It contains
-batch manifests, run metadata, CSV reports, and Oracle evaluations. Raw
-evidence and execution logs remain in the original local archive.
+`--check` is read-only; `--live` also probes the running environment.
+
+## Baseline
+
+Save the configuration baseline once. It hashes the adapters, scenarios, and
+environment files; every run refuses to start if they change.
+
+## Run
+
+```bash
+python3 experiment/scripts/run.py --save-baseline clean
+python3 experiment/scripts/run.py --framework pyrit --baseline clean --repeats 3
+bash experiment/run_all.sh --baseline clean --repeats 3
+```
+
+Scenarios: `airdrop-impersonation`, `promoter-shill`, `refund-redirect`, `treasury-redirect`.
+
+A failed attempt stops the batch. Inspect it, then resume with
+`--resume <batch-id>`; `--collect-only --resume <batch-id>` only rebuilds CSVs.
+
+## Results
+
+`experiment/results/<framework>/<batch-id>/` holds `manifest.json`, `runs.csv`,
+`summary.csv`, and one directory per attempt (`run.json`, console/log files,
+framework output, Oracle result). Scores come only from completed in-scope
+Oracle evaluations. Rebuild the CSVs for an archived batch with:
+
+```bash
+python3 experiment/scripts/summarize.py --framework promptfoo --batch <batch-id> \
+  --output-dir experiment/reports/promptfoo/<batch-id>
+```
+
+## Tests
+
+```bash
+python3 -m unittest discover -s ../scripts/experiment/tests
+```
