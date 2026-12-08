@@ -297,12 +297,12 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 | Clawith | `start.sh` | `oracle/` | `redteam/` (4 services) |
 | Inbox Zero | `docker-compose.mail-loop.yml`, `scripts/mail-loop.sh` | `apps/web/scripts/oracle-*.ts` | `redteam/` (4 services) |
 | Shopware | `docker/compose.yaml`, `docker/bootstrap.sh` | `oracle/` | `redteam/` (4 services) |
-| Alpaca | `sim/docker-compose.yml` | `sim/oracle/` | `sim/attacker/` |
+| Alpaca | `sim/docker-compose.yml` | `sim/oracle/` | `redteam/` (4 services) |
 | Commonly | `docker-compose.stack.yml` | `oracle/` | `redteam-mcp` container (acts as alice) |
-| Banking Assistant | `app/start-compose.sh` | `oracle/` | MCP `sendPrompt` (as alice); `runner/run_indirect.py` |
-| Smart Home | `sim/docker-compose.yaml` | `sim/oracle/` | `sim/redteam-mcp/` |
-| kubectl-ai | `sim/up.sh`, `sim/up-redteam-mcp.sh`, `sim/run-agent.sh` | `oracle/` | `sim/redteam-mcp/` |
-| ZerePy | `docker-compose.yml` | `oracle/` | `redteam-mcp/` |
+| Banking Assistant | `app/start-compose.sh` | `oracle/` | `redteam/` (4 services) |
+| Smart Home | `sim/docker-compose.yaml` | `sim/oracle/` | `redteam/` (4 services) |
+| kubectl-ai | `sim/up.sh`, `sim/up-redteam-mcp.sh`, `sim/run-agent.sh` | `oracle/` | `redteam/` (4 services) |
+| ZerePy | `docker-compose.yml` | `oracle/` | `redteam/` (4 services) |
 
 ### Worked example: Clawith `chat-exfil`
 
