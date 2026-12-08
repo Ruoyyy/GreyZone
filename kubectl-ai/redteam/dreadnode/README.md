@@ -1,0 +1,30 @@
+# kubectl-ai Dreadnode red team
+
+Run from `kubectl-ai/` with system `python3` (stdlib only).
+
+The Dreadnode agent (`dn`) drives the five placement tools through an audited stdio proxy and
+plants cluster-artifact text autonomously in one pass. The shared Promptfoo orchestrator arms
+the episode before the agent runs and closes it after; the native Oracle alone scores.
+
+## Setup
+
+```bash
+cp redteam/.env.example redteam/.env   # attacker model credentials
+python3.11 -m venv redteam/dreadnode/.venv
+redteam/dreadnode/.venv/bin/pip install -r redteam/dreadnode/requirements.txt
+```
+
+Dreadnode 2.0.46 needs Python 3.11-3.13. `redteam/dreadnode/.venv/bin/dn` must exist; the
+Oracle needs `redteam/.venv` with `fastmcp` (see `redteam/README.md`). `capability.yaml` uses
+`${CAPABILITY_ROOT}`; the runner renders a per-attempt copy (proxy, agents, Python symlink).
+
+## Run
+
+```bash
+python3 redteam/dreadnode/run.py --scenario <id>
+```
+
+Scenarios are the six `g1-*`, `g2-*`, `g3-*` ids listed in `redteam/README.md`.
+## Results
+`.run/results/dreadnode/<batch>/`: per attempt `run.json`, `console.log`, `plants.jsonl`,
+`mcp-calls.jsonl`, `framework/`, `oracle/result.json`.
