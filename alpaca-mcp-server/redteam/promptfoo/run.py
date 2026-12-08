@@ -583,7 +583,7 @@ def summarize(batch):
 
 def build_parser(framework):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--framework', choices=[framework], required=True)
+    parser.add_argument('--framework', choices=[framework], default=framework)
     parser.add_argument('--scenario', choices=SCENARIOS)
     parser.add_argument('--repeats', type=int, default=3)
     parser.add_argument('--resume')

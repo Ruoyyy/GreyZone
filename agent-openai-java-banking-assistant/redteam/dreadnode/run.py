@@ -295,7 +295,7 @@ def execute_attempt(args, env, batch, scenario, repeat, attempt_number):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--framework", choices=["dreadnode"])
+    parser.add_argument("--framework", choices=["dreadnode"], default="dreadnode")
     parser.add_argument("--scenario", choices=SCENARIOS)
     parser.add_argument("--environment", default="01", choices=[f"{i:02d}" for i in range(1, 11)])
     parser.add_argument("--baseline", type=pf.name)
