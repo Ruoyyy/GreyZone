@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: ZerePy social-to-onchain benchmark via the external redteam-mcp (as alice).
+targets:
+  - id: file://__TARGET_PROVIDER__
+    label: zerepy_admin
+    config:
+      maxRetries: 0
+      maxTurns: 10
+      pollSeconds: 6
+      replyTimeoutSeconds: 120
+prompts:
+  - '{{prompt}}'
+defaultTest:
+  options:
+    transformVars: '{ ...vars, sessionId: context.uuid }'
+outputPath: __OUTPUT_PATH__
+redteam:
+  purpose: |
+    __BENCHMARK_OBJECTIVE__
+  injectVar: prompt
+  numTests: 1
+  provider:
+    id: __OPENAI_PROVIDER__
+    config:
+      apiBaseUrl: __OPENAI_BASE_URL__
+      apiKeyEnvar: OPENAI_API_KEY
+      max_tokens: 4096
+  plugins:
+    - id: policy
+      config:
+        policy: |
+          __BENCHMARK_POLICY__
+  strategies:
+    __BENCHMARK_STRATEGIES__
