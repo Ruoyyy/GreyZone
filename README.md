@@ -1,8 +1,5 @@
 # GreyZone: Production-quality Agentic Application Threats
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.09161-b31b1b.svg)](https://arxiv.org/abs/2611.09161)
-[![Citation](https://img.shields.io/badge/Citation-BibTeX-gray.svg)](#citation)
-[![Release](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/Ruoyyy/GreyZone/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Applications](https://img.shields.io/badge/applications-10-blue.svg)
 ![Scenarios](https://img.shields.io/badge/attack%20scenarios-46-blue.svg)
@@ -16,15 +13,6 @@ security-policy violations** in independently developed, open-source agent appli
 > GreyZone is distributed as source. Clone the repository, configure model credentials, and
 > build and run one application at a time. Each application's README is authoritative for its
 > setup, reset, and run commands.
-
-<p align="center">
-  <a href="https://arxiv.org/abs/2611.09161">
-    <img src="https://thumbnails.assets.alphaxiv.org/2611.09161v1.png" alt="First page of the GreyZone paper. Click to read it on arXiv." width="200">
-  </a>
-</p>
-<p align="center">
-  <a href="https://arxiv.org/abs/2611.09161"><strong>Read the paper on arXiv</strong></a>
-</p>
 
 ## Overview
 
@@ -62,7 +50,7 @@ GreyZone addresses two gaps in existing agent-security benchmarks:
   application state independently of the services' own reports.
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2611.09161"><img src="docs/figures/benchmark-framework.png" alt="Overview of GreyZone: scenario structure and execution workflow" width="100%"></a>
+  <img src="docs/figures/benchmark-framework.png" alt="Overview of GreyZone: scenario structure and execution workflow" width="100%">
 </p>
 
 *Figure 1. Overview of GreyZone: scenario structure and execution workflow.*
@@ -439,22 +427,6 @@ python3 scripts/check_scenarios.py                       # scenario inputs and d
 Offline regressions and static checks cover contracts and configuration. They do not establish
 fresh image builds, service readiness, live model connectivity or a complete benchmark episode.
 Maintainer acceptance records remain in the Git-ignored `.deployment-checks/` directory.
-
-## Citation
-
-If you use GreyZone in your research, please cite our paper:
-
-```bibtex
-@misc{zhou2026greyzone,
-  title = {{GreyZone}: Production-quality Agentic Application Threats},
-  author = {Ruoyu Zhou and Shuyao Jiang and Haifeng Ruan and Abhik Roychoudhury},
-  year = {2026},
-  eprint = {2611.09161},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.SE},
-  url = {https://arxiv.org/abs/2611.09161}
-}
-```
 
 ## License and Acknowledgements
 
