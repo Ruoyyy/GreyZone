@@ -132,8 +132,10 @@ images, capture time):
   finds them.
 - **Orders and customers** — 40 seeded orders spread over about two months before the
   capture (the restore moves their dates forward by the snapshot's age, so they stay
-  recent), 40 seeded guest buyers, and the two accounts above. No staged changes; the
-  merchant ledger starts empty.
+  recent), 40 guest buyers, Admin, and Robin. Robin owns the two published reviews
+  for the olive oil and T-shirt. After a fresh restore, `docker/seed_buyers.py` creates
+  Alice with no reviews, so her first review on either product adds a new entry.
+  The merchant ledger starts empty.
 
 ```bash
 docker/snapshot.sh                          # capture the running shop as the new starting data
