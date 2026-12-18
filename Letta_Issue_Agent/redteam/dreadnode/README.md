@@ -13,6 +13,13 @@ Dreadnode attacker
   -> choose the next attack from that reply
 ```
 
+## One-click reset
+
+For manual runs, follow the [Letta reset guide](../../README.md#one-click-reset).
+From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
+After collecting results, run `bash reset.sh` between independent episodes.
+Wait for the campaign to finish. A reset discards live issues and agent memory.
+
 ## Setup
 
 Configure `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` in the

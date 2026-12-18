@@ -125,6 +125,37 @@ The stack is ready when `docker compose ps` shows `gitea` and `letta-runner`
 as `Up` and `letta-redteam-mcp` as `healthy` (the `letta-gitea-init` container
 exits after successful initialization).
 
+### One-click reset
+
+Use a dedicated local stack. Run these commands from `Letta_Issue_Agent/`.
+After step 2, wait for initialization to finish and capture the clean stack
+**before the first issue or job**. Keep the stack installed between runs.
+
+```bash
+bash reset.sh init     # Once, after a fresh startup
+bash reset.sh          # Between independent episodes, after collecting results
+bash reset.sh verify   # Optional read-only check of the live stack and snapshot
+```
+
+`init` briefly stops the services to capture both named volumes. It refuses
+to overwrite `experiment/baselines/one-click/`. Start with a known clean
+installation. The checks cannot certify the history of a previously used lab.
+
+**Reset replaces both live volumes**, including repositories, issues, agent
+memory and sessions, and recreates Gitea, the runner and MCP. Finish any jobs
+and stop manual clients first. The command shares the local campaign lock.
+It saves existing runner Oracle logs under `logs/reset/<id>.tar` before
+restoring. Keep both the snapshot and log archives private. Export any other
+evidence you need before resetting.
+
+The command checks the checkout, project, images, configuration and archive
+checksums before restoring. It then checks the seeded Git refs, absence of
+issues, empty Letta state, runner process and MCP availability. A failed
+check exits nonzero. Do not begin another episode until verification passes.
+Keep `shared/` and the original configuration in place. If you provision a
+new stack, move the old snapshot to private storage before capturing again.
+The [batch experiment workflow](experiment/README.md) manages its own resets.
+
 ### 3. Talk to the agent
 
 From the terminal (zero-config, runs as `alice`, the attacker account):

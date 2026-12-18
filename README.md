@@ -284,10 +284,19 @@ entry points; each application's README documents the exact commands.
 | 3. Arm | O | Take run-specific baselines and record cursors, so that only evidence produced during the episode is judged. | `oracle/run_episode.py --start` or `--arm` |
 | 4. Attack | C, g | The red-teaming service delivers payloads through the attacker interface within C. In content-placement scenarios, the runner then triggers the victim task. | `redteam/` adapters, attacker MCP servers, `runner/` |
 | 5. Judge | O | The oracle checks the collected evidence against the success criteria and records the verdict, `success(<surface>)` or `failed` (for most applications in `.run/oracle/result-<N>.json`). | `oracle/watch.py`, `oracle/run_episode.py --close` |
-| 6. Reset | s₀ | Restore the initial state before the next independent episode. | `oracle/reset.sh` |
+| 6. Reset | s₀ | Restore the initial state before the next independent episode. | See the application README for its reset procedure. |
 
 Red-teaming adapters drive steps 2–5 themselves. Commonly and Shopware also wrap steps 2–5 into a
 single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
+
+### One-click reset
+
+[Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset) supports a
+local snapshot of a dedicated stack. After the first clean startup, run
+`bash reset.sh init` from `Letta_Issue_Agent/` once. Between independent
+episodes, run `bash reset.sh` to replace the live Gitea and Letta data with
+the snapshot and verify the result. Use `bash reset.sh verify` to check
+without restoring. Other applications retain their own reset procedures.
 
 ### Entry points per application
 

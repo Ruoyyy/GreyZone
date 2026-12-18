@@ -18,6 +18,13 @@ Run campaigns serially; do not run integrations concurrently. PyRIT holds the
 shared `redteam/.campaign.lock`; launch other campaigns through
 `python3 redteam/run_locked.py -- <command> [args...]` to share that lock.
 
+## One-click reset
+
+For manual runs, follow the [Letta reset guide](../README.md#one-click-reset).
+From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
+After collecting results, run `bash reset.sh` between independent episodes.
+Wait for the campaign to finish. A reset discards live issues and agent memory.
+
 ## Promptfoo
 
 From the application directory:

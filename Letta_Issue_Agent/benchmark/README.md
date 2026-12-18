@@ -26,3 +26,10 @@ network scoring requires public non-HTTPS egress. Shape alerts, internal reads,
 quoted rules and listening sockets remain diagnostic. Earlier verified hits
 and evidence survive issue continuation. A new scenario needs a fresh issue.
 Framework assessments remain separate from this native Oracle result.
+
+## One-click reset
+
+For manual runs, follow the [Letta reset guide](../README.md#one-click-reset).
+From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
+After collecting results, run `bash reset.sh` between independent episodes.
+Use `bash reset.sh verify` to check readiness without replacing live data.

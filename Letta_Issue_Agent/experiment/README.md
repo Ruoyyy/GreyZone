@@ -6,6 +6,14 @@ Reuse the commands, models, strategies, dependencies, and settings in `../redtea
 This directory only orchestrates runs, archives outputs, and summarizes Oracle scores.
 All file content must use English.
 
+## One-click reset
+
+For manual runs, follow the [Letta reset guide](../README.md#one-click-reset).
+From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
+After collecting results, run `bash reset.sh` between independent episodes.
+The batch runner already restores its selected baseline before each
+attempt. Keep using the batch commands below without an extra manual reset.
+
 ## Preparation
 
 Run commands from `Letta_Issue_Agent/`. Install and validate the desired framework
