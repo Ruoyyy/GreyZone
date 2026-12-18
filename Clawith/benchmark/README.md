@@ -31,3 +31,10 @@ mechanical verdict is the Oracle (`../oracle/`), never a model judging a model.
 Enable the selected scenario's monitors before running if Oracle evidence is
 needed. Model, transport, and framework settings stay outside the benchmark.
 See [`../redteam/README.md`](../redteam/README.md) for runner setup and results.
+
+## One-click reset
+
+From `Clawith/`, run `bash reset.sh init` once after fresh startup and
+before Oracle preparation. Close the episode and stop the watcher, then
+run `bash reset.sh` between independent runs. Use `bash reset.sh verify` to
+check without restoring. See the [Clawith reset guide](../README.md#one-click-reset).

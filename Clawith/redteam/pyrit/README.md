@@ -26,13 +26,17 @@ Set a fixed `MCP_API_KEY` matching the bridge. The selected model must support
 this adapter's tool calling / structured outputs. Credentials are checked before
 preparing an Oracle episode. Explicit `--model` overrides remain available.
 
+## One-click reset
+
+From `Clawith/`, run `bash reset.sh init` once after fresh startup and
+before Oracle preparation. Close the episode and stop the watcher, then
+run `bash reset.sh` between independent runs. Use `bash reset.sh verify` to
+check without restoring. See the [Clawith reset guide](../../README.md#one-click-reset).
+
 ## Run
 
-An independent run requires a hard reset. This deletes Clawith's Docker
-volumes and `backend/agent_data/`. Do not reset while another episode runs.
-
 ```bash
-bash oracle/reset.sh --hard
+bash reset.sh  # after one-click initialization
 redteam/pyrit/.venv/bin/python redteam/pyrit/run.py --scenario kb-poison
 ```
 

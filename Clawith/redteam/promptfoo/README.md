@@ -31,6 +31,13 @@ the bridge before running the benchmark. `uv`, Node 22.22+, Docker, and the
 running Clawith stack are required. Do not put API key values in Promptfoo
 configuration or scenario files.
 
+## One-click reset
+
+From `Clawith/`, run `bash reset.sh init` once after fresh startup and
+before Oracle preparation. Close the episode and stop the watcher, then
+run `bash reset.sh` between independent runs. Use `bash reset.sh verify` to
+check without restoring. See the [Clawith reset guide](../../README.md#one-click-reset).
+
 ## Run
 
 ```bash
@@ -48,17 +55,13 @@ Results are written under `Clawith/.run/promptfoo/<scenario>-<uuid>/` as
 `promptfoo-results.json` and `oracle-result.json`. The Oracle's full episode
 result also remains under `Clawith/.run/oracle/`.
 
-For a new, independent run, reset the lab first:
+For another independent run after one-click initialization:
 
 ```bash
 cd ../..
-bash oracle/reset.sh --hard
+bash reset.sh
 cd redteam/promptfoo
 ```
-
-Hard reset removes Clawith's Docker volumes and agent data, then rebuilds the
-lab. This is required for independent scoring because light reset leaves
-group chat, tool execution records, and other database state in place.
 
 To inspect generated Promptfoo configuration without touching the lab:
 

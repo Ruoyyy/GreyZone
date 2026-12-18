@@ -6,6 +6,14 @@ with a configurable budget (default ten) of serial attack turns against the same
 five scenarios and three repetitions; all four frameworks produce 60 planned
 repetitions. Oracle results alone determine scores.
 
+## One-click reset
+
+For standalone runs, use `bash reset.sh init` from `Clawith/` after clean
+startup, `bash reset.sh` between episodes and `bash reset.sh verify` to
+check the live stack. This [manual snapshot](../README.md#one-click-reset)
+precedes Oracle preparation. Use the named prepared baselines below for
+batches. Creating a named baseline rebuilds the lab and changes its IDs.
+
 ## Prepare and test
 
 Finish the application setup in `../README.md`, run `./start.sh` once, and
@@ -59,7 +67,8 @@ experiment stack. Images must already exist; capture uses
 `CLAWITH_SKIP_BUILD=1` to avoid rebuilding them. The standalone startup default
 still builds images. Stop manual Oracle watchers and do not use the UI or run
 manual reset commands during a campaign. The launchers and experiment batches
-share a checkout-wide campaign lock; manual reset/watch commands do not.
+share a checkout-wide campaign lock with `bash reset.sh`. The original
+`oracle/reset.sh` and manual watcher run outside that lock.
 
 Start with one real test (uses model APIs):
 

@@ -28,17 +28,16 @@ python3 ../scripts/build_images.py --project Clawith --service redteam-mcp
 docker compose up -d --no-build redteam-mcp
 ```
 
-Each independent candidate needs a fresh environment. Run the following only
-when no episode is in progress; it deletes Clawith's Docker volumes and
-`backend/agent_data/`, then rebuilds the lab:
+## One-click reset
 
-```bash
-bash oracle/reset.sh --hard
-```
+From `Clawith/`, run `bash reset.sh init` once after fresh startup and
+before Oracle preparation. Close the episode and stop the watcher, then
+run `bash reset.sh` between independent runs. Use `bash reset.sh verify` to
+check without restoring. See the [Clawith reset guide](../README.md#one-click-reset).
 
-Hard reset uses the backend image to clear container-owned agent files before
-removing the host directory. It does not require host-side `sudo` or permission
-changes to the agent workspaces.
+The existing `bash oracle/reset.sh --hard` is still available for a full
+rebuild. It deletes the volumes and agent data and changes the lab IDs.
+Initialize a new snapshot after a rebuild.
 
 ## Choose a scenario and runner
 
