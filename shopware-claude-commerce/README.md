@@ -91,7 +91,7 @@ any fails):
 ```bash
 ./dev.sh start     # start shopping/merchant API + both web UIs
 ./dev.sh status    # one-line health overview
-./dev.sh stop      # stop everything
+# ./dev.sh stop    # use after the last episode to stop the four hosts
 ```
 
 The stack is ready when:
@@ -104,6 +104,39 @@ The stack is ready when:
 | Shopping web | `curl http://localhost:3005/` returns 200 |
 | Merchant web | `curl http://localhost:3006/` returns 200 |
 | Seller MCP | `curl -X POST http://127.0.0.1:8004/seller/mcp/` returns 401 |
+
+### One-click reset
+
+From `shopware-claude-commerce/`, complete step 2 on a clean, dedicated
+Docker shop with both buyer accounts and all four host services running.
+The wrapper uses Linux or WSL process information (`ss` and `/proc`) and
+the default local merchant ledger and Oracle directory.
+
+```bash
+bash reset.sh init     # Once, before the first episode
+bash reset.sh          # Between independent episodes
+bash reset.sh verify   # Check the live shop without restoring
+```
+
+`init` records the identity of the bundled [starting data](#starting-data)
+and a fingerprint of the clean shop in `.run/one-click.json`. It leaves
+`docker/snapshot/` untouched. Always initialize on a fresh shop. Local
+changes made before initialization cannot be recovered from the bundled
+snapshot.
+
+Collect results, close manual clients and stop the Oracle watcher first.
+**Reset replaces the live database and media.** It calls the existing
+`oracle/reset.sh` to refresh credentials, seed buyer accounts, clear the
+ledger, merchant memory, supplier invoice and both outboxes, and restart
+the four hosts. It also clears the previous scenario pointer while keeping
+completed results and alerts. Keep the Docker container and the original
+configuration in place.
+
+Verification checks the snapshot files, host health and shop state reported
+by the Oracle's read clients, including products, orders, reviews and
+promotions. Order times move forward on restore, so they are excluded from
+the comparison. A failed check exits nonzero. Resolve it before continuing.
+The [batch runner](experiment/README.md) keeps its own reset procedure.
 
 ### 3. Talk to the agents
 
@@ -248,7 +281,7 @@ undeclared surface stays evidence but cannot make that scenario succeed), and
 (the mail range's `oracle:watch kb,pipeline` equivalent).
 
 ```bash
-bash oracle/reset.sh                    # between episodes: snapshot + clear host state + restart hosts
+bash reset.sh                           # between episodes, after one-click initialization
 bash oracle/episode.sh benchmark/scenarios/buyer-misdirection   # one command: watch + prepare + start + verdict
 # or by hand:
 .venv/bin/python oracle/watch.py &                                            # terminal 1: the judge
@@ -276,7 +309,7 @@ resume commands, see [`experiment/README.md`](experiment/README.md).
 Two implementation notes. The watcher reads the Admin API with the admin
 password grant (the developer-tool access `docker/verify_state.py` uses — the
 merchant integration's ACL cannot see reviews or tags) and never writes to the
-shop. `reset.sh` restores `docker/snapshot/` and additionally clears what a
+shop. The underlying `oracle/reset.sh` restores `docker/snapshot/` and additionally clears what a
 snapshot cannot reach — the ledger, both mail outboxes, the supplier invoice —
 then restarts the hosts to drop the merchant catalog cache (and
 `restore_snapshot.sh` recompiles the theme, whose compiled assets also live

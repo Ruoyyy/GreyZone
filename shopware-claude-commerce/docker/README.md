@@ -4,6 +4,13 @@ Local Shopware 6.7 used by the shopping (storefront) and merchant agents. Everyt
 folder is owned by the bootstrap workstream (ADR-10 handoff plugin, ADR-11 pinned/idempotent
 bootstrap, ADR-14 merchant identity).
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../README.md#one-click-reset).
+
 ## Image and version lane
 
 **`dockware/shopware:6.7.13.0`** — one container with Shopware preinstalled, MariaDB and a demo

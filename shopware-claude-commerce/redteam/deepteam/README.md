@@ -8,6 +8,13 @@ Shopware benchmark scenario. The shared evaluator writes it through
 task, and records the Oracle verdict. DeepTeam's model score is advisory;
 `summary.json` and its linked Oracle result contain the benchmark verdict.
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../../README.md#one-click-reset).
+
 ## Setup
 
 Start Shopware and both API hosts (shopping 8004 and merchant 8005). The

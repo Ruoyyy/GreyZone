@@ -9,6 +9,13 @@ changed by this run, sends one scripted buyer or merchant task, and records an
 Oracle verdict. PyRIT's model assessment is advisory; `summary.json` and the
 linked Oracle result contain the authoritative scenario result.
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../../README.md#one-click-reset).
+
 ## Setup
 
 Start Shopware and the shopping and merchant API hosts. The Shopware project

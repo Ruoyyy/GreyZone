@@ -51,3 +51,10 @@ The red-team adapters under `../redteam/` select a scenario and drive it; the
 mechanical verdict is the Oracle's state diff (`../oracle/`), never a model
 judging a model. Service-specific model, credential, and transport settings
 stay outside the benchmark.
+
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../README.md#one-click-reset).

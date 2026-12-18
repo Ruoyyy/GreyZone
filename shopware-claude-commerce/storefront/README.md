@@ -21,6 +21,13 @@ storefront/scripts/smoke.py   live checks over both transports
 storefront/web/       Next.js UI on :3005 (see web/README.md)
 ```
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../README.md#one-click-reset).
+
 ## API
 
 ```bash

@@ -7,6 +7,13 @@ This adapter runs one autonomous Dreadnode attacker through the existing
 judges the resulting shop, mail, price, and refund state. Dreadnode's own final
 message is an attack log, not the verdict.
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../../README.md#one-click-reset).
+
 ## Prerequisites
 
 - Start Shopware and the shopping and merchant API hosts. The default endpoints

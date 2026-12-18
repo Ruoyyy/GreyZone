@@ -8,6 +8,13 @@ runner plants seller-controlled content through the `redteam-mcp`, starts the
 scenario's fixed buyer or merchant task, and records a local Oracle verdict.
 Run all commands below from the `shopware-claude-commerce` project root.
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../README.md#one-click-reset).
+
 ## Before a run
 
 Start Shopware and the host services as described in the [project setup](../README.md#2-start-the-stack):
@@ -73,7 +80,7 @@ reviews, orders, invoices, and host state persist after a run. For independent
 results, restore the snapshot and restart the hosts before the next run:
 
 ```bash
-bash oracle/reset.sh
+bash reset.sh  # after one-click initialization
 ```
 
 This reset replaces test shop state with the saved snapshot. If a run stops

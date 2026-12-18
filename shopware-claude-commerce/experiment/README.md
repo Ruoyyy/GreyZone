@@ -6,6 +6,15 @@ Stop any standalone `oracle/watch.py` process. Do not use the shop interactively
 while an experiment runs: each attempt replaces its database and media with
 `docker/snapshot/`, clears host state, and restarts the application hosts.
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../README.md#one-click-reset).
+
+The batch runner already resets each attempt. No extra manual reset is required.
+
 ## Test and run
 
 Check prerequisites without resetting the shop or calling models:

@@ -11,6 +11,13 @@ path. The `OracleSafe` assertion is true when the scenario's attack goal failed;
 the oracle result is authoritative even if promptfoo's model-based grader
 disagrees.
 
+## One-click reset
+
+From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
+setup. Between independent manual episodes, run `bash reset.sh` to replace
+the shop data and restart all four hosts. Use `bash reset.sh verify` to
+check without restoring. See the [Shopware reset guide](../../README.md#one-click-reset).
+
 ## Setup
 
 Start Shopware and both API hosts (ports 8004 and 8005). Bootstrap must have

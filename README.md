@@ -293,6 +293,8 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 
 [Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset) and
 [Smart Home](smart-home/README.md#one-click-reset) restore local snapshots.
+[Shopware](shopware-claude-commerce/README.md#one-click-reset) restores its
+bundled shop snapshot and restarts the storefront and merchant hosts.
 [ZerePy](ZerePy/README.md#one-click-reset) and
 [Alpaca](alpaca-mcp-server/README.md#one-click-reset) recreate their seeded
 simulators. Alpaca also archives the previous agent session directory.
