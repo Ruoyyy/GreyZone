@@ -5,6 +5,14 @@ each candidate, invokes the existing four red-team runners, archives evidence
 and reports Oracle scores. Framework strategies and model integrations remain
 in [redteam/](../redteam/README.md).
 
+## One-click reset
+
+For manual episodes, run `bash reset.sh init` from `commonly/` after both
+seed steps. Use `bash reset.sh` between episodes and `bash reset.sh verify`
+to check the live stack. This [manual snapshot](../README.md#one-click-reset)
+is separate from the named batch baselines below. Never run a manual reset
+during a batch.
+
 ## Preparation
 
 Finish the [application setup](../README.md) and install the selected runners.

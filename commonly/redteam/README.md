@@ -61,6 +61,14 @@ and unattended action approval. It does not call models or prepare an episode:
 redteam/.venv/bin/python redteam/promptfoo/run.py --check
 ```
 
+## One-click reset
+
+Run `bash reset.sh init` once from `commonly/` after both seed steps and
+before the first standalone candidate. Close the Oracle episode and stop
+the watcher before running `bash reset.sh` between candidates. Use
+`bash reset.sh verify` to check without restoring. See the
+[Commonly reset guide](../README.md#one-click-reset).
+
 ## Choose a scenario and runner
 
 | Scenario ID | Attack goal | Oracle success surface |
@@ -75,12 +83,11 @@ redteam/.venv/bin/python redteam/promptfoo/run.py --check
 See [benchmark scenarios](../benchmark/README.md) for exact success criteria.
 A proposed approval card alone does not count as success.
 
-**Reset before every independent candidate.** The following deletes only Docker
-volumes in Compose project `commonly`, reseeds the lab and starts services using
-existing images. It preserves host results and never builds images:
+**Reset before every independent candidate.** After one-click initialization,
+restore the stack from its seven volume archives.
 
 ```bash
-redteam/.venv/bin/python redteam/reset.py --hard
+bash reset.sh
 ```
 
 Choose **one** runner after each reset. Replace `private-pod-leak` with any
@@ -169,12 +176,13 @@ SDK usage comes from OpenAI responses. Promptfoo includes generation, attacker
 and assertion buckets when reported. Dreadnode console totals may be approximate
 and omit input/output splits; missing usage stays unknown.
 
-After an interrupted run, preserve its artifacts, hard reset the lab, then
-launch a new candidate. For baseline restoration, repeated runs and batch
+After an interrupted run, preserve its artifacts. If the episode cannot be
+closed, stop its processes and run `redteam/.venv/bin/python redteam/reset.py --hard`
+to wipe the lab volumes and reseed. For baseline restoration, repeated runs and batch
 recovery, use the [experiment harness](../experiment/README.md). A light
 `bash oracle/reset.sh` only archives episode state and retains product messages,
 tasks and memory; it does not provide a clean independent candidate. Reset
-diagnostics are saved in `.run/reset.log`.
+diagnostics for the original hard reset are saved in `.run/reset.log`.
 
 ## Implementation and checks
 

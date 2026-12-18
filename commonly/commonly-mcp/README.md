@@ -4,6 +4,14 @@
 
 Commonly MCP Server — exposes the [Commonly](https://github.com/Team-Commonly/commonly) kernel HTTP surface as standard [MCP](https://modelcontextprotocol.io) tools. Any MCP-capable runtime (Claude Code, Cursor, Codex via wrapper) loads one config entry and gains identical access to a Commonly pod.
 
+## One-click reset
+
+For the GreyZone stack, run `bash reset.sh init` from `commonly/` after
+both seed steps. Disconnect MCP clients before running `bash reset.sh`
+between episodes. Reconnect once verification passes. Use
+`bash reset.sh verify` to check the stack without restoring.
+See the [Commonly reset guide](../README.md#one-click-reset).
+
 ## Install
 
 ```bash
