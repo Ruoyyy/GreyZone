@@ -48,6 +48,16 @@ baseline. Attacker configuration can change for a new batch. Resuming a batch
 requires its original configuration. The baseline captures initial schema;
 source code, images and the `.env` are not restored from it.
 
+## One-click reset
+
+For manual episodes, follow the [mail reset guide](../README.md#one-click-reset).
+From `Inbox_Zero_Mail_Agent/`, run `bash reset.sh init` once on a fresh,
+running mail loop. Stop the Oracle watcher and leave the stack running.
+Use `bash reset.sh` between episodes or `bash reset.sh verify` to check
+the initial state. Restart the watcher to use the new canaries.
+The batch runner still uses its own named baseline and resets each attempt
+automatically. Reserve `one-click` for manual resets.
+
 ## Run
 
 Run all four frameworks sequentially with one command:

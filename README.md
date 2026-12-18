@@ -296,6 +296,9 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 [Smart Home](smart-home/README.md#one-click-reset) restore local snapshots.
 [Commonly](commonly/README.md#one-click-reset) restores all seven Docker
 volumes from a snapshot taken after both seed steps.
+[Inbox Zero](Inbox_Zero_Mail_Agent/README.md#one-click-reset) restores a
+clean PostgreSQL schema, clears Redis and starts a new mail session with
+fresh canaries. Keep the dedicated mail stack running until reset starts.
 [Shopware](shopware-claude-commerce/README.md#one-click-reset) restores its
 bundled shop snapshot and restarts the storefront and merchant hosts.
 [Banking Assistant](agent-openai-java-banking-assistant/README.md#one-click-reset)

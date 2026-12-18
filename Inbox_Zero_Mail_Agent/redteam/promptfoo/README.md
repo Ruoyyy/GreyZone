@@ -38,6 +38,14 @@ particular, `crescendo.maxTurns` in the resolved file always comes from
 `scenario.maxTurns`; edit the scenario to change that shared benchmark budget.
 Model and strategy-provider settings stay editable in the checked-in YAML.
 
+## One-click reset
+
+For manual episodes, follow the [mail reset guide](../../README.md#one-click-reset).
+From `Inbox_Zero_Mail_Agent/`, run `bash reset.sh init` once on a fresh,
+running mail loop. Stop the Oracle watcher and leave the stack running.
+Use `bash reset.sh` between episodes or `bash reset.sh verify` to check
+the initial state. Restart the watcher to use the new canaries.
+
 ## Run a scenario
 
 The Oracle watcher must start **before** the first attack email. Select its

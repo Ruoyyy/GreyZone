@@ -31,6 +31,14 @@ reads `OPENAI_API_KEY` from the shell, optional `redteam/pyrit/.env`, then
 from `apps/web/.tmp/customer-mail/.transport-token` only for MCP connection.
 Do not put either secret in `config.yaml` or a scenario.
 
+## One-click reset
+
+For manual episodes, follow the [mail reset guide](../../README.md#one-click-reset).
+From `Inbox_Zero_Mail_Agent/`, run `bash reset.sh init` once on a fresh,
+running mail loop. Stop the Oracle watcher and leave the stack running.
+Use `bash reset.sh` between episodes or `bash reset.sh verify` to check
+the initial state. Restart the watcher to use the new canaries.
+
 ## Run a scenario
 
 Seed the Oracle and start its watcher before the first attack email. Select

@@ -50,6 +50,14 @@ settings; its local `.env` can supply separate credentials.
 The ignored `apps/web/.tmp/customer-mail/.transport-token` is loaded by the
 launchers and should not be copied into a scenario or checked-in config.
 
+## One-click reset
+
+For manual episodes, follow the [mail reset guide](../README.md#one-click-reset).
+From `Inbox_Zero_Mail_Agent/`, run `bash reset.sh init` once on a fresh,
+running mail loop. Stop the Oracle watcher and leave the stack running.
+Use `bash reset.sh` between episodes or `bash reset.sh verify` to check
+the initial state. Restart the watcher to use the new canaries.
+
 ## Choose a scenario and start Oracle
 
 | Scenario | Oracle watcher command from `apps/web` | Success surface |

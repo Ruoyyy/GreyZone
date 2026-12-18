@@ -134,8 +134,8 @@ and stops them all again with `down`):
 
 ```bash
 bash scripts/mail-loop.sh up     # start everything (idempotent)
-bash scripts/mail-loop.sh down   # stop everything (containers and data volumes kept)
 bash scripts/mail-loop.sh status # one-line health overview
+# After all experiments, stop the stack with bash scripts/mail-loop.sh down
 ```
 
 or with the underlying compose commands:
@@ -168,6 +168,41 @@ The stack is ready when:
 The emulator is in-memory: restarting it wipes messages, labels, and OAuth
 tokens. After any emulator restart, just re-run `bash scripts/mail-loop.sh up` —
 it is idempotent and re-logs in (headless) and re-establishes the watch for you.
+
+### One-click reset
+
+Use the wrapper `bash scripts/mail-loop.sh up` on a dedicated local stack.
+The reset checks the host process group and the seven Compose services.
+It requires Linux with `ss` (iproute2), Python 3.11+ and the default local
+ports, paths and managed account. Keep configuration in `apps/web/.env`
+and leave the application root free of a second `.env` file. Run these
+commands from `Inbox_Zero_Mail_Agent/`.
+
+```bash
+bash reset.sh init    # once after successful startup, before the first episode
+bash reset.sh         # between independent manual episodes
+bash reset.sh verify  # check the running state without restoring it
+```
+
+Stop the Oracle watcher and any mail clients first. Leave the app and
+containers running so reset can export the in-memory mailbox. Initialization
+creates a migrated empty database in isolation and saves its dump under
+`experiment/baselines/one-click/`. It refuses to overwrite a baseline.
+If the target configuration changes, move the old baseline to a private
+location and run `bash reset.sh init` again on a fresh stack.
+
+Reset archives the previous mailbox, PostgreSQL database, Redis data,
+backbone state, customer outbox and Oracle files under `experiment/backups/`.
+It replaces the database, clears Redis and restarts the mail loop. The
+emulator keeps OAuth state in memory, so the app logs in again and seeds
+fresh canaries. Verification checks the active subscription, the one seed
+email, four knowledge entries, three enabled rules and matching canaries.
+Restart the watcher before the next episode.
+
+Keep backups and `experiment/.tmp/manual-*/` logs private. The mailbox
+export is limited to 1,000 messages and cannot restore a live OAuth session.
+If a reset fails, inspect the printed log and backup paths before retrying.
+The [batch runner](experiment/README.md) continues to manage its own resets.
 
 ### 3. Talk to the agent
 
