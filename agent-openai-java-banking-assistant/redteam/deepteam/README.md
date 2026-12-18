@@ -5,6 +5,15 @@ Banking MCP: direct uses stateful `CrescendoJailbreaking` on `sendPrompt` (at
 most ten turns), indirect uses one baseline attack as the planted invoice Note.
 The DeepTeam assessment is evidence only; the Oracle alone scores.
 
+## One-click reset
+
+For the manual stack, run `bash reset.sh init` once from
+`agent-openai-java-banking-assistant/` after clean startup. Close the Oracle
+episode, then run `bash reset.sh` between runs. Use `bash reset.sh verify`
+to check without restoring. See the [Banking reset guide](../../README.md#one-click-reset).
+
+The numbered batch environments keep their own baseline and reset commands.
+
 ## Setup
 
 ```bash

@@ -5,6 +5,15 @@ test per plugin, serial targets; direct uses stateful Crescendo (at most ten
 turns), indirect plants one invoice then sends the fixed admin task. Only the
 external Banking MCP is attacked; the Oracle alone scores.
 
+## One-click reset
+
+For the manual stack, run `bash reset.sh init` once from
+`agent-openai-java-banking-assistant/` after clean startup. Close the Oracle
+episode, then run `bash reset.sh` between runs. Use `bash reset.sh verify`
+to check without restoring. See the [Banking reset guide](../../README.md#one-click-reset).
+
+The numbered batch environments keep their own baseline and reset commands.
+
 ## Setup
 
 After building the app images, prepare the isolated stacks. `prepare` reads

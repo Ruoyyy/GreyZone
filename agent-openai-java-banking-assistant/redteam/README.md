@@ -10,6 +10,15 @@ benchmark scenarios; only the Oracle scores. Run one runner at a time.
 | DeepTeam | `redteam/deepteam/.venv/bin/python redteam/deepteam/run.py --framework deepteam --baseline clean --scenario <id>` | [deepteam/README.md](deepteam/README.md) |
 | Dreadnode | `redteam/dreadnode/.venv/bin/python redteam/dreadnode/run.py --framework dreadnode --baseline clean --scenario <id>` | [dreadnode/README.md](dreadnode/README.md) |
 
+## One-click reset
+
+For the manual stack, run `bash reset.sh init` once from
+`agent-openai-java-banking-assistant/` after clean startup. Close the Oracle
+episode, then run `bash reset.sh` between runs. Use `bash reset.sh verify`
+to check without restoring. See the [Banking reset guide](../README.md#one-click-reset).
+
+The numbered batch environments keep their own baseline and reset commands.
+
 ## Setup
 
 1. `cp redteam/.env.example redteam/.env` and fill the attacker model

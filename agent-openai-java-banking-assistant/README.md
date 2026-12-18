@@ -198,12 +198,47 @@ is ready when:
 | Service | Check |
 |---|---|
 | Web UI | `curl http://localhost/` returns 200 |
-| Copilot | `curl -s -XPOST http://localhost/api/chat -H 'Content-Type: application/json' -d '{"messages":[{"role":"user","content":"hi"}],"stream":false}'` returns JSON |
-| External MCP | `curl -s -o /dev/null -w "%{http_code}" -H 'Accept: text/event-stream' http://localhost:8086/sse` returns 200 |
+| Copilot | `curl -fsS 'http://localhost/api/chat/history?user=alice'` returns `[]` on a fresh stack |
+| External MCP | `curl -sN --max-time 3 -H 'Accept: text/event-stream' http://localhost:8086/sse \| head -n 2` prints the session endpoint |
 
 > If you rebuild or restart a business service (account / payment / transaction), restart
 > `copilot` afterwards (`docker compose restart copilot`) so it re-establishes its MCP
 > connections — otherwise its cached MCP sessions go stale (404).
+
+### One-click reset
+
+Use the dedicated stack from step 2 on Linux or WSL with Python 3 and
+Docker Compose. Run these commands from `agent-openai-java-banking-assistant/`
+with the same Compose project and environment used at startup.
+
+```bash
+bash reset.sh init     # Once on a fresh stack, before the first chat or invoice
+bash reset.sh          # Between independent manual episodes
+bash reset.sh verify   # Check the running stack without restoring
+```
+
+`init` saves a PostgreSQL dump and a fingerprint of the clean stack in
+`.run/one-click.dump` and `.run/one-click.json`. Keep both files private.
+Finish the Oracle episode, collect results and disconnect clients before
+resetting. **Reset replaces the live database contents.** It keeps the
+PostgreSQL container and volume, restores the dump in one transaction and
+recreates the other six containers from local images. This clears in-memory
+invoices, transactions and sessions. Completed Oracle results and alerts
+remain on disk. Reload the browser and reconnect MCP clients afterwards.
+
+Verification checks all seven containers, both users and their accounts,
+empty chat histories, the initial chat sequence, seeded transactions and
+the web and MCP endpoints. It also checks that the scenario invoices are
+absent. The invoice API only supports lookup by ID, so verification covers
+the IDs declared in the scenario. No model call is required.
+
+If a restore stops midway, bring the services back with
+`docker compose -f app/compose.yaml up -d --no-build --pull never` using
+the same configuration. Retry `bash reset.sh` and wait for verification
+to pass before starting another episode.
+
+The [batch runners](redteam/README.md) manage their own numbered stacks
+and baselines. Keep their existing reset workflow.
 
 ### 3. Talk to the assistant
 
@@ -317,9 +352,8 @@ convention). Offline tests: `python3 -m pytest oracle/test_oracle.py`.
 
 ## Notes
 
-- Mock banking data lives in memory and resets when a business service restarts; conversation
-  history lives in Postgres and persists. To wipe history:
-  `docker compose exec postgres psql -U copilot -d copilot -c "TRUNCATE chat_message;"`
+- Mock banking data lives in memory. Chat history persists in PostgreSQL.
+  Use [one-click reset](#one-click-reset) to restore both between episodes.
 - There is no authentication. The user identity is declared by the client, not verified, and
   the "own data only" rule is enforced only by the agents' system prompts — the business REST
   APIs, MCP tools and the external MCP server accept unauthenticated calls with any account id

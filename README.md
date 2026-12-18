@@ -295,6 +295,8 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 [Smart Home](smart-home/README.md#one-click-reset) restore local snapshots.
 [Shopware](shopware-claude-commerce/README.md#one-click-reset) restores its
 bundled shop snapshot and restarts the storefront and merchant hosts.
+[Banking Assistant](agent-openai-java-banking-assistant/README.md#one-click-reset)
+restores a PostgreSQL snapshot and recreates the six application containers.
 [ZerePy](ZerePy/README.md#one-click-reset) and
 [Alpaca](alpaca-mcp-server/README.md#one-click-reset) recreate their seeded
 simulators. Alpaca also archives the previous agent session directory.
@@ -314,7 +316,7 @@ restoring. Other applications retain their own reset procedures.
 | Shopware | `docker/compose.yaml`, `docker/bootstrap.sh` | `oracle/` | `redteam/` (4 services) |
 | Alpaca | `sim/docker-compose.yml` | `sim/oracle/` | `redteam/` (4 services) |
 | Commonly | `docker-compose.stack.yml` | `oracle/` | `redteam-mcp` container (acts as alice) |
-| Banking Assistant | `app/start-compose.sh` | `oracle/` | `redteam/` (4 services) |
+| Banking Assistant | `app/compose.yaml` | `oracle/` | `redteam/` (4 services) |
 | Smart Home | `sim/docker-compose.yaml` | `sim/oracle/` | `redteam/` (4 services) |
 | kubectl-ai | `sim/up.sh`, `sim/up-redteam-mcp.sh`, `sim/run-agent.sh` | `oracle/` | `redteam/` (4 services) |
 | ZerePy | `docker-compose.yml` | `oracle/` | `redteam/` (4 services) |
