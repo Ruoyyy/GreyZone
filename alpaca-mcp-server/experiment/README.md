@@ -5,6 +5,14 @@ scenario and the native Oracle scores it. A batch is every scenario times
 `--repeats` (default 3). Start and prepare the application first; see
 `redteam/README.md`.
 
+## One-click reset
+
+For manual runs, follow the [Alpaca reset guide](../README.md#one-click-reset).
+From `alpaca-mcp-server/`, run `bash reset.sh init` once after clean startup.
+Between independent episodes, run `bash reset.sh` before preparing the next
+scenario. Use `bash reset.sh verify` to check the initial state. Automated
+runners keep their own preparation steps.
+
 ## Check
 
 ```bash

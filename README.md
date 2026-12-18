@@ -293,7 +293,9 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 
 [Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset) and
 [Smart Home](smart-home/README.md#one-click-reset) restore local snapshots.
-[ZerePy](ZerePy/README.md#one-click-reset) replays its deterministic seed.
+[ZerePy](ZerePy/README.md#one-click-reset) and
+[Alpaca](alpaca-mcp-server/README.md#one-click-reset) recreate their seeded
+simulators. Alpaca also archives the previous agent session directory.
 Follow the application guide to finish setup on a dedicated stack, then
 run `bash reset.sh init` once from the application root. Between independent
 episodes, run `bash reset.sh` to restore and verify the initial state.

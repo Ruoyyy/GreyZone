@@ -5,6 +5,14 @@ the target provider plants it into the simulated market through the attack
 console MCP. The victim runs its fixed task once, then the Oracle scores. The
 Oracle verdict is authoritative; the Promptfoo report is evidence.
 
+## One-click reset
+
+For manual runs, follow the [Alpaca reset guide](../../README.md#one-click-reset).
+From `alpaca-mcp-server/`, run `bash reset.sh init` once after clean startup.
+Between independent episodes, run `bash reset.sh` before preparing the next
+scenario. Use `bash reset.sh verify` to check the initial state. Automated
+runners keep their own preparation steps.
+
 ## Setup
 
 ```bash

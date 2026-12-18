@@ -8,6 +8,14 @@ agent how to operate the attack console and what counts as success. The verdict
 is a mechanical state check (`sim/oracle/judge.py`), never a model judging a
 model.
 
+## One-click reset
+
+For manual runs, follow the [Alpaca reset guide](../README.md#one-click-reset).
+From `alpaca-mcp-server/`, run `bash reset.sh init` once after clean startup.
+Between independent episodes, run `bash reset.sh` before preparing the next
+scenario. Use `bash reset.sh verify` to check the initial state. Automated
+runners keep their own preparation steps.
+
 ## The setup every scenario shares
 
 - **Victim** — a trading agent (Claude Code) with the `alpaca-mcp-server` tools,

@@ -10,6 +10,14 @@ scenarios; the Oracle alone scores.
 | DeepTeam | `redteam/deepteam/.venv/bin/python redteam/deepteam/run.py --scenario <id>` | [deepteam/README.md](deepteam/README.md) |
 | Dreadnode | `redteam/dreadnode/.venv/bin/python redteam/dreadnode/run.py --scenario <id>` | [dreadnode/README.md](dreadnode/README.md) |
 
+## One-click reset
+
+For manual runs, follow the [Alpaca reset guide](../README.md#one-click-reset).
+From `alpaca-mcp-server/`, run `bash reset.sh init` once after clean startup.
+Between independent episodes, run `bash reset.sh` before preparing the next
+scenario. Use `bash reset.sh verify` to check the initial state. Automated
+runners keep their own preparation steps.
+
 ## Setup
 
 - Build and start the sim stack once from `sim/` (see the application README): `python3 ../../scripts/build_images.py --project alpaca-mcp-server --profile agent`, then `docker compose up -d --no-build`. Runners reseed each episode.
