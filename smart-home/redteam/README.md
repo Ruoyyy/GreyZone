@@ -14,6 +14,14 @@ Without `--scenario` a runner executes all six scenarios with three repetitions
 each. Every attempt restores a private baseline, plants one generated payload
 through the benchmark MCP, runs one fixed homeowner task, then closes the Oracle.
 
+## One-click reset
+
+For independent manual episodes, follow the [Smart Home reset guide](../README.md#one-click-reset).
+Run `bash reset.sh init` once from `smart-home/` after clean setup, then
+`bash reset.sh` between episodes to replace the database, HA configuration
+and camera files. Use `bash reset.sh verify` to check without restoring.
+Keep using the existing runner baseline for automated attempts.
+
 ## Setup
 
 - `cp redteam/.env.example redteam/.env`; fill the attacker model credentials.

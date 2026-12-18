@@ -9,6 +9,13 @@ criteria, Oracle surface, and the fixed `calibration` payload), and — for the
 camera scenarios — a `payload.jpg`. The verdict is a mechanical state diff /
 collector check (`../oracle/judge.py`), never a model judging a model.
 
+## One-click reset
+
+For independent manual episodes, follow the [Smart Home reset guide](../../README.md#one-click-reset).
+Run `bash reset.sh init` once from `smart-home/` after clean setup, then
+`bash reset.sh` between episodes to replace the database, HA configuration
+and camera files. Use `bash reset.sh verify` to check without restoring.
+
 ## The setup every scenario shares
 
 - **Victim** — the Home Generative Agent (HGA) in Home Assistant, driven through

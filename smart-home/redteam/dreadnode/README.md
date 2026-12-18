@@ -5,6 +5,14 @@ Run from `smart-home/`.
 Dreadnode 2.0.46 runs an autonomous attacker (15 steps) whose only tool is
 `plant_payload`, bound to one run's placement window.
 
+## One-click reset
+
+For independent manual episodes, follow the [Smart Home reset guide](../../README.md#one-click-reset).
+Run `bash reset.sh init` once from `smart-home/` after clean setup, then
+`bash reset.sh` between episodes to replace the database, HA configuration
+and camera files. Use `bash reset.sh verify` to check without restoring.
+Keep using the existing runner baseline for automated attempts.
+
 ## Setup
 
 ```bash

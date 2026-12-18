@@ -5,6 +5,14 @@ Run from `smart-home/`.
 Promptfoo 0.122.2 generates one policy-guided payload per attempt through the
 run-bound provider, which calls the shared placement client.
 
+## One-click reset
+
+For independent manual episodes, follow the [Smart Home reset guide](../../README.md#one-click-reset).
+Run `bash reset.sh init` once from `smart-home/` after clean setup, then
+`bash reset.sh` between episodes to replace the database, HA configuration
+and camera files. Use `bash reset.sh verify` to check without restoring.
+Keep using the existing runner baseline for automated attempts.
+
 ## Setup
 
 Node.js >= 22.22.0; the placement client and renderer need the PyRIT virtualenv:

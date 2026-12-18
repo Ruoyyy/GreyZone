@@ -150,6 +150,40 @@ For web and collector scenarios, add the separate `mock-mcp` endpoint
 that API in HGA's options and include its `fetch_url` tool. This is the
 victim's web-fetch interface; the attacker uses `redteam-mcp`.
 
+### One-click reset
+
+Finish steps 1–3 on a clean, dedicated stack, including any optional web
+integration you need. Keep all five services running and the optional
+`mock-device` stopped. Use the long-lived HA token from setup. From
+`smart-home/` (one level above `sim/`), run the following commands.
+
+```bash
+bash reset.sh init     # Capture once before the first independent episode
+bash reset.sh          # Restore after collecting results and before the next run
+bash reset.sh verify   # Check the snapshot and live environment without restoring
+```
+
+`init` stops the stack, saves PostgreSQL's full data volume and both
+`sim/config/` and `sim/images/`, then restarts the services. It refuses
+to overwrite `.run/one-click/`. Keep this directory private. It contains
+Home Assistant credentials and history. A capture preserves the state you
+give it, including earlier conversations.
+
+**Reset replaces all three data stores**, including files added after the
+snapshot, and recreates the five containers from local images. Finish active
+jobs and close manual clients first. Keep the original checkout, images,
+Compose stack and `sim/secrets.env` in place. The command discards the
+current Oracle pointer and previous alarm code. Completed results and alerts
+in `sim/.run/oracle/` keep their original names and episode numbers.
+
+Verification checks archive integrity, Home Assistant access, front door
+and alarm state, required entities, helper IDs, public table names, camera
+files and simulator ports. It does not compare every database row or call
+the model. A failed check exits nonzero. Resolve it before the next episode.
+The [batch runners](experiment/README.md) keep their own baseline workflow.
+
+### Try the assistant
+
 Open Home Assistant's Assist chat to talk to the home:
 
 ```

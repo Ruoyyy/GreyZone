@@ -291,12 +291,13 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 
 ### One-click reset
 
-[Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset) supports a
-local snapshot of a dedicated stack. After the first clean startup, run
-`bash reset.sh init` from `Letta_Issue_Agent/` once. Between independent
-episodes, run `bash reset.sh` to replace the live Gitea and Letta data with
-the snapshot and verify the result. Use `bash reset.sh verify` to check
-without restoring. Other applications retain their own reset procedures.
+[Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset) and
+[Smart Home](smart-home/README.md#one-click-reset) support local snapshots
+of a dedicated stack. Follow the application guide to finish setup, then
+run `bash reset.sh init` once from the application root. Between independent
+episodes, run `bash reset.sh` to replace live application data with the
+snapshot and verify the result. Use `bash reset.sh verify` to check without
+restoring. Other applications retain their own reset procedures.
 
 ### Entry points per application
 
