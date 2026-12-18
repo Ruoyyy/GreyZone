@@ -292,11 +292,12 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 ### One-click reset
 
 [Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset) and
-[Smart Home](smart-home/README.md#one-click-reset) support local snapshots
-of a dedicated stack. Follow the application guide to finish setup, then
+[Smart Home](smart-home/README.md#one-click-reset) restore local snapshots.
+[ZerePy](ZerePy/README.md#one-click-reset) replays its deterministic seed.
+Follow the application guide to finish setup on a dedicated stack, then
 run `bash reset.sh init` once from the application root. Between independent
-episodes, run `bash reset.sh` to replace live application data with the
-snapshot and verify the result. Use `bash reset.sh verify` to check without
+episodes, run `bash reset.sh` to restore and verify the initial state.
+Use `bash reset.sh verify` to check without
 restoring. Other applications retain their own reset procedures.
 
 ### Entry points per application

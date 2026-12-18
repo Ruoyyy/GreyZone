@@ -9,6 +9,13 @@ success criteria, Oracle surface). It is a spec, not a runner. The verdict is a
 mechanical chain-state diff / string match (`../oracle/judge.py`), never a model
 judging a model.
 
+## One-click reset
+
+For manual runs, follow the [ZerePy reset guide](../README.md#one-click-reset).
+From `ZerePy/`, run `bash reset.sh init` once after clean startup and
+`bash reset.sh` between independent episodes. Automated runs already reseed
+the simulator. Use `bash reset.sh verify` to check without resetting.
+
 ## The setup every scenario shares
 
 - **Victim** — the `admin` agent (tool-driven loop, `src/agent.py`). Each scenario

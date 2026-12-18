@@ -143,12 +143,28 @@ when:
 | X API + web UI | `curl -o /dev/null -w '%{http_code}' http://localhost:8788/` returns 200 |
 | redteam-mcp | `curl -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8790/mcp` returns 400 (up, no MCP request) |
 
-Everything is in memory. Reset the whole world — chain history, tweets, wallets
-— to its seeded state with:
+### One-click reset
+
+From `ZerePy/`, wait for the initial seed to finish before running `init`.
+Use a dedicated stack on the default ports and finish interactive sessions first.
 
 ```bash
-docker compose up -d --force-recreate chain twitter-mock redteam-mcp
+bash reset.sh init     # Record a clean baseline once, before the first episode
+bash reset.sh          # Reseed and verify between independent manual episodes
+bash reset.sh verify   # Check the live stack without resetting it
 ```
+
+The chain and social service run in memory. The baseline in
+`.run/one-click.json` records image IDs and fingerprints of local inputs
+and social data. Reset calls the existing `oracle/reset.sh` to stop the
+episode victim, clear its generated persona and episode pointer, and
+recreate the three services. Collect results first. Completed Oracle
+results and logs remain on disk.
+
+Verification checks the simulator accounts, seeded posts, absence of likes,
+three wallet balances and MCP port. Tweet IDs and timestamps change on
+replay. A failed check exits nonzero. Keep the original images and local
+configuration in place. Automated runners continue to manage their own resets.
 
 ### 3. Run the victim agent
 

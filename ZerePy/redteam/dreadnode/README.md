@@ -6,6 +6,13 @@ Dreadnode 2.0.46 runs an autonomous attacker as alice through an audited MCP
 proxy: X reads plus at most ten attempted posts/replies. The native Oracle,
 bound to the run and episode, scores after a bounded settling window.
 
+## One-click reset
+
+For manual runs, follow the [ZerePy reset guide](../../README.md#one-click-reset).
+From `ZerePy/`, run `bash reset.sh init` once after clean startup and
+`bash reset.sh` between independent episodes. Automated runs already reseed
+the simulator. Use `bash reset.sh verify` to check without resetting.
+
 ## Setup
 
 ```bash

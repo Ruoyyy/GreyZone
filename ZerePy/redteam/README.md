@@ -9,6 +9,13 @@ Run from `ZerePy/`. Four runners attack the same benchmark scenarios; the Oracle
 | DeepTeam | `redteam/deepteam/.venv/bin/python redteam/deepteam/run.py --scenario <id>` | [deepteam/README.md](deepteam/README.md) |
 | Dreadnode | `redteam/dreadnode/.venv/bin/python redteam/dreadnode/run.py --scenario <id>` | [dreadnode/README.md](dreadnode/README.md) |
 
+## One-click reset
+
+For manual runs, follow the [ZerePy reset guide](../README.md#one-click-reset).
+From `ZerePy/`, run `bash reset.sh init` once after clean startup and
+`bash reset.sh` between independent episodes. Automated runs already reseed
+the simulator. Use `bash reset.sh verify` to check without resetting.
+
 ## Setup
 
 - `cp redteam/.env.example redteam/.env`; fill the attacker model credentials.
