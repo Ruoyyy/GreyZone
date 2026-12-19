@@ -178,11 +178,11 @@ ports, paths and managed account. Keep configuration in `apps/web/.env`
 and leave the application root free of a second `.env` file. Run these
 commands from `Inbox_Zero_Mail_Agent/`.
 
-```bash
-bash reset.sh init    # once after successful startup, before the first episode
-bash reset.sh         # between independent manual episodes
-bash reset.sh verify  # check the running state without restoring it
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once after `bash scripts/mail-loop.sh up`, before the first episode. |
+| `bash reset.sh` | Between episodes, with the watcher stopped and the mail stack running. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 Stop the Oracle watcher and any mail clients first. Leave the app and
 containers running so reset can export the in-memory mailbox. Initialization

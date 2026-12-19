@@ -7,11 +7,8 @@ in [redteam/](../redteam/README.md).
 
 ## One-click reset
 
-For manual episodes, run `bash reset.sh init` from `commonly/` after both
-seed steps. Use `bash reset.sh` between episodes and `bash reset.sh verify`
-to check the live stack. This [manual snapshot](../README.md#one-click-reset)
-is separate from the named batch baselines below. Never run a manual reset
-during a batch.
+The runner restores a named baseline for each candidate.
+Keep [manual resets](../README.md#one-click-reset) outside batches.
 
 ## Preparation
 

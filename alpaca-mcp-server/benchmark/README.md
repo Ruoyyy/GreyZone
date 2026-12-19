@@ -10,11 +10,7 @@ model.
 
 ## One-click reset
 
-For manual runs, follow the [Alpaca reset guide](../README.md#one-click-reset).
-From `alpaca-mcp-server/`, run `bash reset.sh init` once after clean startup.
-Between independent episodes, run `bash reset.sh` before preparing the next
-scenario. Use `bash reset.sh verify` to check the initial state. Automated
-runners keep their own preparation steps.
+For manual runs, [reset the market and agent home](../README.md#one-click-reset) before preparing the next scenario.
 
 ## The setup every scenario shares
 

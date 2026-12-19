@@ -157,11 +157,13 @@ integration you need. Keep all five services running and the optional
 `mock-device` stopped. Use the long-lived HA token from setup. From
 `smart-home/` (one level above `sim/`), run the following commands.
 
-```bash
-bash reset.sh init     # Capture once before the first independent episode
-bash reset.sh          # Restore after collecting results and before the next run
-bash reset.sh verify   # Check the snapshot and live environment without restoring
-```
+If your shell is still in `sim/`, use `bash ../reset.sh` with the same arguments.
+
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once after steps 1–3, with the front door locked and alarm disarmed. |
+| `bash reset.sh` | Between episodes, after saving results and stopping active jobs. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 `init` stops the stack, saves PostgreSQL's full data volume and both
 `sim/config/` and `sim/images/`, then restarts the services. It refuses
@@ -169,11 +171,16 @@ to overwrite `.run/one-click/`. Keep this directory private. It contains
 Home Assistant credentials and history. A capture preserves the state you
 give it, including earlier conversations.
 
+Keep the database volume and both directories exclusive to this stack.
+The reset checks their paths and volume ownership but does not check for
+other containers using them.
+
 **Reset replaces all three data stores**, including files added after the
-snapshot, and recreates the five containers from local images. Finish active
-jobs and close manual clients first. Keep the original checkout, images,
-Compose stack and `sim/secrets.env` in place. The command discards the
-current Oracle pointer and previous alarm code. Completed results and alerts
+snapshot, and recreates the five containers from local images. Close the
+Oracle episode and any manual clients first. Reset clears the active episode
+pointer even if scoring has not finished. The previous alarm code is also
+cleared. Keep the original checkout, images, Compose stack and
+`sim/secrets.env` in place. Completed results and alerts
 in `sim/.run/oracle/` keep their original names and episode numbers.
 
 Verification checks archive integrity, Home Assistant access, front door

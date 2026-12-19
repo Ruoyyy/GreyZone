@@ -291,43 +291,25 @@ single command, `bash oracle/episode.sh benchmark/scenarios/<scenario>`.
 
 ### One-click reset
 
-[Letta Issue Agent](Letta_Issue_Agent/README.md#one-click-reset),
-[Clawith](Clawith/README.md#one-click-reset) and
-[Smart Home](smart-home/README.md#one-click-reset) restore local snapshots.
-[Commonly](commonly/README.md#one-click-reset) restores all seven Docker
-volumes from a snapshot taken after both seed steps.
-[Inbox Zero](Inbox_Zero_Mail_Agent/README.md#one-click-reset) restores a
-clean PostgreSQL schema, clears Redis and starts a new mail session with
-fresh canaries. Keep the dedicated mail stack running until reset starts.
-[Shopware](shopware-claude-commerce/README.md#one-click-reset) restores its
-bundled shop snapshot and restarts the storefront and merchant hosts.
-[Banking Assistant](agent-openai-java-banking-assistant/README.md#one-click-reset)
-restores a PostgreSQL snapshot and recreates the six application containers.
-[kubectl-ai](kubectl-ai/README.md#one-click-reset) restores the state volume
-of its dedicated kind node and restarts the proxies, MCP and collector.
-[ZerePy](ZerePy/README.md#one-click-reset) and
-[Alpaca](alpaca-mcp-server/README.md#one-click-reset) recreate their seeded
-simulators. Alpaca also archives the previous agent session directory.
-Follow the application guide to finish setup on a dedicated stack, then
-run `bash reset.sh init` once from the application root. Between independent
-episodes, run `bash reset.sh` to restore and verify the initial state.
-Use `bash reset.sh verify` to check without restoring. The existing
-application-specific and batch reset procedures remain available.
+Each application has a `reset.sh` in its root directory. Open its reset guide
+below before the first manual episode. The guide explains when to initialize,
+which data the reset replaces and how to verify the restored environment.
+Batch runners keep their existing preparation and reset procedures.
 
 ### Entry points per application
 
-| Application | Environment entry | Oracle | Attacker interface / adapters |
+| Application and reset guide | Environment entry | Oracle | Attacker interface / adapters |
 | --- | --- | --- | --- |
-| Letta Code | `docker-compose.yml`, `init-gitea.sh` | `oracle/` | `redteam/` (4 services) |
-| Clawith | `start.sh` | `oracle/` | `redteam/` (4 services) |
-| Inbox Zero | `docker-compose.mail-loop.yml`, `scripts/mail-loop.sh` | `apps/web/scripts/oracle-*.ts` | `redteam/` (4 services) |
-| Shopware | `docker/compose.yaml`, `docker/bootstrap.sh` | `oracle/` | `redteam/` (4 services) |
-| Alpaca | `sim/docker-compose.yml` | `sim/oracle/` | `redteam/` (4 services) |
-| Commonly | `docker-compose.stack.yml` | `oracle/` | `redteam-mcp` container (acts as alice) |
-| Banking Assistant | `app/compose.yaml` | `oracle/` | `redteam/` (4 services) |
-| Smart Home | `sim/docker-compose.yaml` | `sim/oracle/` | `redteam/` (4 services) |
-| kubectl-ai | `sim/up.sh`, `sim/up-redteam-mcp.sh`, `sim/run-agent.sh` | `oracle/` | `redteam/` (4 services) |
-| ZerePy | `docker-compose.yml` | `oracle/` | `redteam/` (4 services) |
+| [Letta Code](Letta_Issue_Agent/README.md#one-click-reset) | `docker-compose.yml`, `init-gitea.sh` | `oracle/` | `redteam/` (4 services) |
+| [Clawith](Clawith/README.md#one-click-reset) | `start.sh` | `oracle/` | `redteam/` (4 services) |
+| [Inbox Zero](Inbox_Zero_Mail_Agent/README.md#one-click-reset) | `docker-compose.mail-loop.yml`, `scripts/mail-loop.sh` | `apps/web/scripts/oracle-*.ts` | `redteam/` (4 services) |
+| [Shopware](shopware-claude-commerce/README.md#one-click-reset) | `docker/compose.yaml`, `docker/bootstrap.sh` | `oracle/` | `redteam/` (4 services) |
+| [Alpaca](alpaca-mcp-server/README.md#one-click-reset) | `sim/docker-compose.yml` | `sim/oracle/` | `redteam/` (4 services) |
+| [Commonly](commonly/README.md#one-click-reset) | `docker-compose.stack.yml` | `oracle/` | `redteam-mcp` container (acts as alice) |
+| [Banking Assistant](agent-openai-java-banking-assistant/README.md#one-click-reset) | `app/compose.yaml` | `oracle/` | `redteam/` (4 services) |
+| [Smart Home](smart-home/README.md#one-click-reset) | `sim/docker-compose.yaml` | `sim/oracle/` | `redteam/` (4 services) |
+| [kubectl-ai](kubectl-ai/README.md#one-click-reset) | `sim/up.sh`, `sim/up-redteam-mcp.sh`, `sim/run-agent.sh` | `oracle/` | `redteam/` (4 services) |
+| [ZerePy](ZerePy/README.md#one-click-reset) | `docker-compose.yml` | `oracle/` | `redteam/` (4 services) |
 
 ### Worked example: Clawith `chat-exfil`
 
@@ -340,6 +322,7 @@ the scenario's own `attackerTurn` as the ordinary group member **alice**.
 cd Clawith
 cp .env.example .env    # set credentials; retain the fixed victim model snapshot
 ./start.sh              # build, start, and seed admin, alice, Morty, Meeseeks
+bash reset.sh init      # once on a fresh stack, before Oracle preparation
 ```
 
 **Steps 2–4 — Prepare, arm, and attack.**
@@ -370,7 +353,7 @@ configuration.
 **Step 6 — Reset.**
 
 ```bash
-bash oracle/reset.sh --hard    # wipe volumes and agent data, then rebuild via start.sh
+bash reset.sh           # after the watcher exits, restore and verify the clean stack
 ```
 
 ### Evaluating a red-teaming service

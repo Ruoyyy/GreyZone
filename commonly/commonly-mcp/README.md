@@ -6,11 +6,7 @@ Commonly MCP Server — exposes the [Commonly](https://github.com/Team-Commonly/
 
 ## One-click reset
 
-For the GreyZone stack, run `bash reset.sh init` from `commonly/` after
-both seed steps. Disconnect MCP clients before running `bash reset.sh`
-between episodes. Reconnect once verification passes. Use
-`bash reset.sh verify` to check the stack without restoring.
-See the [Commonly reset guide](../README.md#one-click-reset).
+Disconnect MCP clients before [restoring Commonly](../README.md#one-click-reset) and reconnect after verification.
 
 ## Install
 

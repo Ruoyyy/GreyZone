@@ -211,11 +211,11 @@ Use the dedicated stack from step 2 on Linux or WSL with Python 3 and
 Docker Compose. Run these commands from `agent-openai-java-banking-assistant/`
 with the same Compose project and environment used at startup.
 
-```bash
-bash reset.sh init     # Once on a fresh stack, before the first chat or invoice
-bash reset.sh          # Between independent manual episodes
-bash reset.sh verify   # Check the running stack without restoring
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once before the first chat or invoice on a fresh stack. |
+| `bash reset.sh` | Between episodes, after closing the episode and disconnecting clients. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 `init` saves a PostgreSQL dump and a fingerprint of the clean stack in
 `.run/one-click.dump` and `.run/one-click.json`. Keep both files private.

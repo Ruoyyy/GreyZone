@@ -9,10 +9,7 @@ a new issue does not reset the repository or Letta's persistent memory.
 
 ## One-click reset
 
-For manual runs, follow the [Letta reset guide](../../README.md#one-click-reset).
-From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
-After collecting results, run `bash reset.sh` between independent episodes.
-Wait for the campaign to finish. A reset discards live issues and agent memory.
+Wait for jobs to finish and collect results before [restoring the clean stack](../../README.md#one-click-reset).
 
 ## Setup
 

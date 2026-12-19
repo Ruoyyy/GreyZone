@@ -112,11 +112,11 @@ Docker shop with both buyer accounts and all four host services running.
 The wrapper uses Linux or WSL process information (`ss` and `/proc`) and
 the default local merchant ledger and Oracle directory.
 
-```bash
-bash reset.sh init     # Once, before the first episode
-bash reset.sh          # Between independent episodes
-bash reset.sh verify   # Check the live shop without restoring
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once after clean setup, with all four host services running. |
+| `bash reset.sh` | Between episodes, after collecting results and stopping clients and the watcher. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 `init` records the identity of the bundled [starting data](#starting-data)
 and a fingerprint of the clean shop in `.run/one-click.json`. It leaves
@@ -124,7 +124,8 @@ and a fingerprint of the clean shop in `.run/one-click.json`. It leaves
 changes made before initialization cannot be recovered from the bundled
 snapshot.
 
-Collect results, close manual clients and stop the Oracle watcher first.
+Do not share the MySQL volume with another stack. The reset checks the
+expected mount but does not check for other containers using it.
 **Reset replaces the live database and media.** It calls the existing
 `oracle/reset.sh` to refresh credentials, seed buyer accounts, clear the
 ledger, merchant memory, supplier invoice and both outboxes, and restart

@@ -7,10 +7,8 @@ objective. Each scenario directory contains `scenario.json` and the referenced
 
 ## One-click reset
 
-Run `bash reset.sh init` from `commonly/` once after both seed steps.
-Close the episode and stop the watcher, then run `bash reset.sh` between
-independent episodes. Use `bash reset.sh verify` to check without restoring.
-See the [Commonly reset guide](../README.md#one-click-reset).
+Finish both seed steps before [capturing the stack](../README.md#one-click-reset).
+Stop the watcher before restoring it.
 
 ## Scenarios
 

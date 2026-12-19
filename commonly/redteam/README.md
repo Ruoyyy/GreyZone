@@ -63,11 +63,8 @@ redteam/.venv/bin/python redteam/promptfoo/run.py --check
 
 ## One-click reset
 
-Run `bash reset.sh init` once from `commonly/` after both seed steps and
-before the first standalone candidate. Close the Oracle episode and stop
-the watcher before running `bash reset.sh` between candidates. Use
-`bash reset.sh verify` to check without restoring. See the
-[Commonly reset guide](../README.md#one-click-reset).
+Finish both seed steps before [capturing the stack](../README.md#one-click-reset).
+Stop the watcher before restoring it.
 
 ## Choose a scenario and runner
 

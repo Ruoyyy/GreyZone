@@ -116,15 +116,14 @@ set -a; . ./.env; set +a
 
 Use a dedicated local Docker stack with the single kind control-plane
 container created above. The simulated node pool runs inside this cluster.
-Run these commands from `kubectl-ai/`. Leave
-the cluster, both proxies, the collector and MCP running. Close the current
-Oracle episode and stop the victim and all experiment runners first.
+Run these commands from `kubectl-ai/` with the cluster, both proxies, the
+collector and MCP running.
 
-```bash
-bash reset.sh init    # once after setup, before sending any traffic
-bash reset.sh         # restore and verify between independent episodes
-bash reset.sh verify  # check the live range without restoring it
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once after both setup scripts finish on a fresh cluster. |
+| `bash reset.sh` | Between episodes, after closing the episode and stopping the victim and runners. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 Initialization and restore temporarily stop all five containers. The snapshot
 covers the kind node's `/var` volume, including etcd, containerd and Pod logs.

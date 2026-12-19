@@ -131,15 +131,18 @@ Use a dedicated local stack. Run these commands from `Letta_Issue_Agent/`.
 After step 2, wait for initialization to finish and capture the clean stack
 **before the first issue or job**. Keep the stack installed between runs.
 
-```bash
-bash reset.sh init     # Once, after a fresh startup
-bash reset.sh          # Between independent episodes, after collecting results
-bash reset.sh verify   # Optional read-only check of the live stack and snapshot
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once before the first issue or job on a fresh stack. |
+| `bash reset.sh` | Between episodes, after all jobs finish and you collect the evidence. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 `init` briefly stops the services to capture both named volumes. It refuses
 to overwrite `experiment/baselines/one-click/`. Start with a known clean
 installation. The checks cannot certify the history of a previously used lab.
+
+Keep both volumes exclusive to this stack. The reset checks mount names
+but cannot rule out a second container using the same volume.
 
 **Reset replaces both live volumes**, including repositories, issues, agent
 memory and sessions, and recreates Gitea, the runner and MCP. Finish any jobs
@@ -154,7 +157,8 @@ issues, empty Letta state, runner process and MCP availability. A failed
 check exits nonzero. Do not begin another episode until verification passes.
 Keep `shared/` and the original configuration in place. If you provision a
 new stack, move the old snapshot to private storage before capturing again.
-The [batch experiment workflow](experiment/README.md) manages its own resets.
+Reserve the baseline name `one-click` for manual use. The
+[batch experiment workflow](experiment/README.md) manages its own resets.
 
 ### 3. Talk to the agent
 

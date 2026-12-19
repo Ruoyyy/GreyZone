@@ -7,11 +7,8 @@ scenario and the native Oracle scores it. A batch is every scenario times
 
 ## One-click reset
 
-For independent manual episodes, follow the [Smart Home reset guide](../README.md#one-click-reset).
-Run `bash reset.sh init` once from `smart-home/` after clean setup, then
-`bash reset.sh` between episodes to replace the database, HA configuration
-and camera files. Use `bash reset.sh verify` to check without restoring.
-Keep using the existing runner baseline for automated attempts.
+The runner uses its own snapshot.
+See [manual reset](../README.md#one-click-reset) for standalone episodes.
 
 ## Check
 

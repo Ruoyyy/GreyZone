@@ -81,11 +81,11 @@ For manual episodes and standalone runners, use a dedicated local stack on
 Linux or WSL with Python 3.10+ and Docker Compose. Run these commands from
 `Clawith/` with the same Compose project and configuration used at startup.
 
-```bash
-bash reset.sh init     # Once after a fresh ./start.sh, before Oracle preparation
-bash reset.sh          # Between independent episodes
-bash reset.sh verify   # Check the running lab without restoring
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once after a fresh `./start.sh`, before Oracle preparation. |
+| `bash reset.sh` | Between episodes, after closing the episode and stopping the watcher. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 `init` briefly stops the application services to save PostgreSQL and the
 complete `backend/agent_data/` tree together. Keep `.run/one-click/` private.
@@ -108,10 +108,11 @@ If a restore was interrupted while services were stopped, bring the
 same stack back with `docker compose up -d --no-build --pull never`.
 Retry `bash reset.sh` before starting another episode.
 
-The [batch runner](experiment/README.md) maintains its own snapshots after
-Oracle preparation. The existing `bash oracle/reset.sh` restores selected
-files only. For a full rebuild, `bash oracle/reset.sh --hard` deletes the
-volumes and agent data and reruns startup. After a rebuild, move the old
+The [batch runner](experiment/README.md) rebuilds the lab when capturing a
+named baseline. This changes the lab IDs and invalidates the manual snapshot.
+The existing `bash oracle/reset.sh` restores selected files only. For a full
+rebuild, `bash oracle/reset.sh --hard` deletes the volumes and agent data
+and reruns startup. After a rebuild, move the old
 `.run/one-click/` to a private backup location and initialize again.
 
 ### 3. Talk to the agents

@@ -30,14 +30,8 @@ docker compose up -d --no-build redteam-mcp
 
 ## One-click reset
 
-From `Clawith/`, run `bash reset.sh init` once after fresh startup and
-before Oracle preparation. Close the episode and stop the watcher, then
-run `bash reset.sh` between independent runs. Use `bash reset.sh verify` to
-check without restoring. See the [Clawith reset guide](../README.md#one-click-reset).
-
-The existing `bash oracle/reset.sh --hard` is still available for a full
-rebuild. It deletes the volumes and agent data and changes the lab IDs.
-Initialize a new snapshot after a rebuild.
+Capture the [clean stack](../README.md#one-click-reset) before Oracle preparation.
+Close the episode and stop the watcher before restoring.
 
 ## Choose a scenario and runner
 

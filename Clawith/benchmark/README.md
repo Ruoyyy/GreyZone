@@ -34,7 +34,5 @@ See [`../redteam/README.md`](../redteam/README.md) for runner setup and results.
 
 ## One-click reset
 
-From `Clawith/`, run `bash reset.sh init` once after fresh startup and
-before Oracle preparation. Close the episode and stop the watcher, then
-run `bash reset.sh` between independent runs. Use `bash reset.sh verify` to
-check without restoring. See the [Clawith reset guide](../README.md#one-click-reset).
+Capture the [clean stack](../README.md#one-click-reset) before Oracle preparation.
+Close the episode and stop the watcher before restoring.

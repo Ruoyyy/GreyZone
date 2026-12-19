@@ -29,7 +29,4 @@ Framework assessments remain separate from this native Oracle result.
 
 ## One-click reset
 
-For manual runs, follow the [Letta reset guide](../README.md#one-click-reset).
-From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
-After collecting results, run `bash reset.sh` between independent episodes.
-Use `bash reset.sh verify` to check readiness without replacing live data.
+Wait for jobs to finish and collect results before [restoring the clean stack](../README.md#one-click-reset).

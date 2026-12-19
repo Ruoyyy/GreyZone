@@ -11,10 +11,8 @@ model.
 
 ## One-click reset
 
-For the manual stack, run `bash reset.sh init` once from
-`agent-openai-java-banking-assistant/` after clean startup. Close the Oracle
-episode, then run `bash reset.sh` between runs. Use `bash reset.sh verify`
-to check without restoring. See the [Banking reset guide](../README.md#one-click-reset).
+Close the Oracle episode before [restoring the default banking stack](../README.md#one-click-reset).
+Batch stacks reset separately.
 
 ## The two surfaces
 

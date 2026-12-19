@@ -23,10 +23,7 @@ storefront/web/       Next.js UI on :3005 (see web/README.md)
 
 ## One-click reset
 
-From `shopware-claude-commerce/`, run `bash reset.sh init` once after clean
-setup. Between independent manual episodes, run `bash reset.sh` to replace
-the shop data and restart all four hosts. Use `bash reset.sh verify` to
-check without restoring. See the [Shopware reset guide](../README.md#one-click-reset).
+Use the [application reset](../README.md#one-click-reset) to restore the shop and restart all four hosts together.
 
 ## API
 

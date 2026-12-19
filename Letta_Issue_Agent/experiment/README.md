@@ -8,11 +8,8 @@ All file content must use English.
 
 ## One-click reset
 
-For manual runs, follow the [Letta reset guide](../README.md#one-click-reset).
-From `Letta_Issue_Agent/`, run `bash reset.sh init` once after a clean startup.
-After collecting results, run `bash reset.sh` between independent episodes.
-The batch runner already restores its selected baseline before each
-attempt. Keep using the batch commands below without an extra manual reset.
+The runner restores its named baseline before each attempt.
+Use [one-click reset](../README.md#one-click-reset) only for manual runs.
 
 ## Preparation
 

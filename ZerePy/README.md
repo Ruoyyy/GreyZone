@@ -148,11 +148,11 @@ when:
 From `ZerePy/`, wait for the initial seed to finish before running `init`.
 Use a dedicated stack on the default ports and finish interactive sessions first.
 
-```bash
-bash reset.sh init     # Record a clean baseline once, before the first episode
-bash reset.sh          # Reseed and verify between independent manual episodes
-bash reset.sh verify   # Check the live stack without resetting it
-```
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once after the first clean seed. |
+| `bash reset.sh` | Between episodes, after collecting results and closing interactive sessions. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 The chain and social service run in memory. The baseline in
 `.run/one-click.json` records image IDs and fingerprints of local inputs

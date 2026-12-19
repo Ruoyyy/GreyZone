@@ -8,11 +8,8 @@ repetitions. Oracle results alone determine scores.
 
 ## One-click reset
 
-For standalone runs, use `bash reset.sh init` from `Clawith/` after clean
-startup, `bash reset.sh` between episodes and `bash reset.sh verify` to
-check the live stack. This [manual snapshot](../README.md#one-click-reset)
-precedes Oracle preparation. Use the named prepared baselines below for
-batches. Creating a named baseline rebuilds the lab and changes its IDs.
+Batch capture rebuilds the lab and changes its IDs.
+Recapture the [manual snapshot](../README.md#one-click-reset) after a rebuild.
 
 ## Prepare and test
 

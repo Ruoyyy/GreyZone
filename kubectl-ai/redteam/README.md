@@ -21,11 +21,8 @@ Run from `kubectl-ai/`. Four runners attack the same benchmark scenarios; the Or
 
 ## One-click reset
 
-From `kubectl-ai/`, run `bash reset.sh init` once after both setup scripts
-finish on a fresh, dedicated cluster. Close the Oracle episode and stop
-the runner before using `bash reset.sh` between independent runs.
-Use `bash reset.sh verify` to check the running range. See the
-[cluster reset guide](../README.md#one-click-reset) for snapshot scope and downtime.
+Close the Oracle episode and stop the runner before [restoring the cluster](../README.md#one-click-reset).
+Expect brief downtime.
 
 ## Scenarios
 

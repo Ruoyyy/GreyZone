@@ -102,11 +102,13 @@ Run these commands from `alpaca-mcp-server/`, one directory above `sim/`.
 Use a dedicated stack on the default ports. After step 2, capture the clean
 configuration before starting Claude Code or preparing any scenario.
 
-```bash
-bash reset.sh init     # Once, with an empty or absent sim/agent-home/
-bash reset.sh          # Between independent manual episodes
-bash reset.sh verify   # Check the live stack without restoring
-```
+If your shell is still in `sim/`, use `bash ../reset.sh` with the same arguments.
+
+| Command | When to run it |
+| --- | --- |
+| `bash reset.sh init` | Once before scenario preparation, with an empty or absent agent home. |
+| `bash reset.sh` | Between episodes, after closing the episode and stopping the agent and watchers. |
+| `bash reset.sh verify` | To check the running stack without resetting it. |
 
 `init` records the Compose project, running image IDs and input file hashes
 in `.run/one-click.json`. If you have an existing agent home, move it to
@@ -124,6 +126,8 @@ check exits nonzero. Prepare the next scenario with `oracle/seed.py` from
 workflow and do not call this manual reset.
 
 ### 3. Run the victim agent
+
+Run the following commands from `alpaca-mcp-server/sim/`.
 
 ```bash
 docker compose run --rm agent                                   # interactive

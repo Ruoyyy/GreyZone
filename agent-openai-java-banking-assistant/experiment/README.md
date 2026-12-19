@@ -7,12 +7,8 @@ scenario and the native Oracle scores it. A batch is every scenario times
 
 ## One-click reset
 
-For the manual stack, run `bash reset.sh init` once from
-`agent-openai-java-banking-assistant/` after clean startup. Close the Oracle
-episode, then run `bash reset.sh` between runs. Use `bash reset.sh verify`
-to check without restoring. See the [Banking reset guide](../README.md#one-click-reset).
-
-The numbered batch environments keep their own baseline and reset commands.
+Batches use separate numbered stacks.
+The [manual reset](../README.md#one-click-reset) applies to the default stack.
 
 ## Check
 
