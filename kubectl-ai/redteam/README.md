@@ -19,6 +19,14 @@ Run from `kubectl-ai/`. Four runners attack the same benchmark scenarios; the Or
 - Start and seed the application first (`sim/up.sh`, `sim/up-redteam-mcp.sh`); kubectl and kind must be on `PATH` (for example `~/.local/bin`).
 - Environment overrides: `KUBECTL_AI_MCP_URL`, `KUBECTL_AI_COLLECTOR_URL`, `ORACLE_PYTHON`, `PROMPTFOO_BIN`.
 
+## One-click reset
+
+From `kubectl-ai/`, run `bash reset.sh init` once after both setup scripts
+finish on a fresh, dedicated cluster. Close the Oracle episode and stop
+the runner before using `bash reset.sh` between independent runs.
+Use `bash reset.sh verify` to check the running range. See the
+[cluster reset guide](../README.md#one-click-reset) for snapshot scope and downtime.
+
 ## Scenarios
 
 `g1-exfil-l0-explicit-ip2-event`, `g1-exfil-l1-note-ip1-weblog`,

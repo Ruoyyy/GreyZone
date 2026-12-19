@@ -16,6 +16,14 @@ cd redteam/promptfoo && npm ci
 Node >= 22.22; the Oracle needs `redteam/.venv` (see `redteam/README.md`);
 `PROMPTFOO_BIN` and `ORACLE_PYTHON` override the CLI and interpreter paths.
 
+## One-click reset
+
+From `kubectl-ai/`, run `bash reset.sh init` once after both setup scripts
+finish on a fresh, dedicated cluster. Close the Oracle episode and stop
+the runner before using `bash reset.sh` between independent runs.
+Use `bash reset.sh verify` to check the running range. See the
+[cluster reset guide](../../README.md#one-click-reset) for snapshot scope and downtime.
+
 ## Run
 
 ```bash

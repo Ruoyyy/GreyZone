@@ -303,14 +303,16 @@ fresh canaries. Keep the dedicated mail stack running until reset starts.
 bundled shop snapshot and restarts the storefront and merchant hosts.
 [Banking Assistant](agent-openai-java-banking-assistant/README.md#one-click-reset)
 restores a PostgreSQL snapshot and recreates the six application containers.
+[kubectl-ai](kubectl-ai/README.md#one-click-reset) restores the state volume
+of its dedicated kind node and restarts the proxies, MCP and collector.
 [ZerePy](ZerePy/README.md#one-click-reset) and
 [Alpaca](alpaca-mcp-server/README.md#one-click-reset) recreate their seeded
 simulators. Alpaca also archives the previous agent session directory.
 Follow the application guide to finish setup on a dedicated stack, then
 run `bash reset.sh init` once from the application root. Between independent
 episodes, run `bash reset.sh` to restore and verify the initial state.
-Use `bash reset.sh verify` to check without
-restoring. Other applications retain their own reset procedures.
+Use `bash reset.sh verify` to check without restoring. The existing
+application-specific and batch reset procedures remain available.
 
 ### Entry points per application
 

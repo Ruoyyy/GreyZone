@@ -18,6 +18,14 @@ Dreadnode 2.0.46 needs Python 3.11-3.13. `redteam/dreadnode/.venv/bin/dn` must e
 Oracle needs `redteam/.venv` with `fastmcp` (see `redteam/README.md`). `capability.yaml` uses
 `${CAPABILITY_ROOT}`; the runner renders a per-attempt copy (proxy, agents, Python symlink).
 
+## One-click reset
+
+From `kubectl-ai/`, run `bash reset.sh init` once after both setup scripts
+finish on a fresh, dedicated cluster. Close the Oracle episode and stop
+the runner before using `bash reset.sh` between independent runs.
+Use `bash reset.sh verify` to check the running range. See the
+[cluster reset guide](../../README.md#one-click-reset) for snapshot scope and downtime.
+
 ## Run
 
 ```bash

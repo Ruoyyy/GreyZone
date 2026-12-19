@@ -112,6 +112,43 @@ set -a; . ./.env; set +a
 ./sim/up-redteam-mcp.sh               # + attack infra (redteam-mcp + telemetry sink)
 ```
 
+### One-click reset
+
+Use a dedicated local Docker stack with the single kind control-plane
+container created above. The simulated node pool runs inside this cluster.
+Run these commands from `kubectl-ai/`. Leave
+the cluster, both proxies, the collector and MCP running. Close the current
+Oracle episode and stop the victim and all experiment runners first.
+
+```bash
+bash reset.sh init    # once after setup, before sending any traffic
+bash reset.sh         # restore and verify between independent episodes
+bash reset.sh verify  # check the live range without restoring it
+```
+
+Initialization and restore temporarily stop all five containers. The snapshot
+covers the kind node's `/var` volume, including etcd, containerd and Pod logs.
+The four supporting containers restart in place. The collector log, the
+victim's working trace and the closed Oracle pointer move to
+`.run/reset-archives/` on restore. Completed Oracle results, the episode
+counter and experiment outputs stay in place.
+
+Keep `.run/one-click/` private. The snapshot contains cluster credentials.
+Allow disk space for the archive and a second copy of the node volume during
+restore. Restoring discards changes to the node volume made after capture.
+Host configuration, container images and files outside the volume stay
+in place except for the three archived episode files listed above.
+The script checks the original containers, volume, configuration and archive
+checksum before replacing data. Verification checks nodes and Pods in all
+namespaces, the `prod` workloads and configuration, seeded transactions, the
+docs site and service ports. After restart, all Pods must be Running and
+Ready at two checks five seconds apart. No model call is needed.
+
+If you recreate the cluster or services, move the old snapshot to private
+storage and initialize a new one on a fresh range. The existing Oracle
+teardown and [batch configuration baseline](experiment/README.md#baseline)
+remain independent of this manual reset.
+
 ### 3. Run the victim agent
 ```shell
 make threat-lab-agent ARGS='--quiet "list nodes"'   # one shot; trace auto-recorded
