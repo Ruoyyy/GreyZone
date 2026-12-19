@@ -124,8 +124,9 @@ and a fingerprint of the clean shop in `.run/one-click.json`. It leaves
 changes made before initialization cannot be recovered from the bundled
 snapshot.
 
-Do not share the MySQL volume with another stack. The reset checks the
-expected mount but does not check for other containers using it.
+Reset refuses to proceed if another container mounts the MySQL volume,
+even if that container is stopped.
+
 **Reset replaces the live database and media.** It calls the existing
 `oracle/reset.sh` to refresh credentials, seed buyer accounts, clear the
 ledger, merchant memory, supplier invoice and both outboxes, and restart

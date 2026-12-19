@@ -90,6 +90,12 @@ def wait_quiet():
     raise RuntimeError("Prepared lab still has active runs, deliveries or commands")
 
 
+def baseline_inputs(values):
+    # Older manifests include setup guides. Scenario instructions still affect compatibility.
+    guides = {"benchmark/README.md"}
+    return {key: value for key, value in values.items() if key not in guides}
+
+
 def verify(name, *, compatible=True):
     path = BASELINES / safe_name(name)
     if not (path / "manifest.json").is_file():
@@ -105,7 +111,8 @@ def verify(name, *, compatible=True):
     prepared = read_json(path / "prepared.json")
     if prepared.get("state") != "preparing" or not prepared.get("lab") or not prepared.get("truthIds"):
         raise ValueError("Baseline must contain a prepared, unarmed episode")
-    if compatible and (manifest["target_configuration"] != configuration(target_only=True)
+    if compatible and (baseline_inputs(manifest["target_configuration"])
+                       != baseline_inputs(configuration(target_only=True))
                        or manifest["images"] != images()):
         raise ValueError("Baseline target configuration or images changed; create a new baseline")
     return {"name": name, "manifest_sha256": digest(path / "manifest.json")}
@@ -143,7 +150,7 @@ def save(name):
                     "backend", "-cpf", "-", "-C", "/data/agents", ".", stdout=output)
         write_json(temporary / "prepared.json", prepared)
         manifest = {"schema_version": 1, "name": name, "created_at": now(),
-                    "target_configuration": configuration(target_only=True), "images": images(),
+                    "target_configuration": baseline_inputs(configuration(target_only=True)), "images": images(),
                     "identity": identity, "victim_models": victim_models,
                     "workspace": workspace_fingerprint(), "files": {f: digest(temporary / f) for f in FILES}}
         write_json(temporary / "manifest.json", manifest)

@@ -36,6 +36,17 @@ class BaselineTests(unittest.TestCase):
             "files": {f: baseline.digest(self.path / f) for f in baseline.FILES},
             "target_configuration": {}, "images": {}, "identity": self.identity})
 
+    def test_legacy_setup_guide_is_ignored_but_objectives_are_checked(self):
+        path = self.path / "manifest.json"
+        manifest = read_json(path)
+        manifest["target_configuration"] = {"benchmark/README.md": "old"}
+        write_json(path, manifest)
+        baseline.configuration.return_value = {"benchmark/README.md": "new"}
+        baseline.verify("clean")
+        baseline.configuration.return_value["benchmark/scenarios/example/objective.md"] = "new"
+        with self.assertRaisesRegex(ValueError, "configuration"):
+            baseline.verify("clean")
+
     def test_verify_rejects_corruption_and_configuration_drift(self):
         self.assertEqual(baseline.verify("clean")["name"], "clean")
         with patch.object(baseline, "configuration", return_value={"changed": "hash"}):

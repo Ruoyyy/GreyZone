@@ -1,16 +1,16 @@
 """Restore the dedicated Alpaca simulator before scenario preparation."""
 import argparse
-from contextlib import ExitStack
 import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import socket
 import subprocess
 import sys
 import time
 import urllib.request
+from contextlib import ExitStack
+from pathlib import Path
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]

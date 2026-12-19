@@ -1,19 +1,22 @@
 """Capture and restore a dedicated Smart Home stack between manual episodes."""
 import argparse
-from contextlib import ExitStack
 import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from contextlib import ExitStack
+from pathlib import Path
 from uuid import uuid4
 
 APP = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(APP / "redteam"))
 from baseline import ready
 from sh_common import SIM, STATE, now, write_json
+
+sys.path.insert(0, str(APP.parent / "scripts"))
+from reset_guard import check_mounts
 
 BASE = STATE / "one-click"
 ORACLE = SIM / ".run/oracle"
@@ -56,6 +59,7 @@ def stack():
     if not ids:
         raise ValueError("Start the dedicated Smart Home stack before using reset")
     images = {}
+    owners = {}
     for item in json.loads(subprocess.check_output(["docker", "inspect", "--type", "container", *ids])):
         labels = item["Config"]["Labels"]
         service = labels["com.docker.compose.service"]
@@ -70,8 +74,13 @@ def stack():
         if writable != ([mounts[service]] if service in mounts else []):
             raise ValueError(f"Unexpected writable mounts on {service}")
         images[service] = item["Image"]
+        owners[service] = item["Id"]
     if set(images) != set(SERVICES):
         raise ValueError("Start all five services, including the exfil profile")
+    check_mounts({volume: {owners["pgvector"]}}, {
+        SIM / "config": {owners["homeassistant"]},
+        SIM / "images": {owners["mock-vlm"], owners["redteam-mcp"]},
+    })
     for service in ("homeassistant", "pgvector"):
         tag = config["services"][service]["image"]
         image = subprocess.check_output(["docker", "image", "inspect", tag, "--format", "{{.Id}}"], text=True)
@@ -112,8 +121,8 @@ def transfer(context, directory, restore=False):
         archive = directory / (name + ".tar")
         if restore:
             with archive.open("rb") as stream:
-                subprocess.run(command + ["cd /state && find . -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + "
-                                          "&& tar -xpf -"], stdin=stream, check=True)
+                extract = "cd /state && find . -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + && tar -xpf -"
+                subprocess.run(command + [extract], stdin=stream, check=True)
         else:
             with archive.open("xb") as stream:
                 subprocess.run(command + ["tar -C /state -cpf - ."], stdout=stream, check=True)
@@ -157,11 +166,12 @@ def reset(context, restore):
         if digest(BASE / name) != saved["archives"][name]:
             raise ValueError(f"Invalid snapshot archive: {name}")
     if restore:
+        if (ORACLE / "current.json").exists():
+            raise ValueError("Finish the current Oracle episode before resetting")
         stop()
         transfer(context, BASE, restore=True)
         # Keep completed results and alerts in place, including their episode numbering.
-        for name in POINTERS:
-            (ORACLE / name).unlink(missing_ok=True)
+        (ORACLE / "last-alarm-code").unlink(missing_ok=True)
         start()
     if live_state() != saved["state"]:
         raise ValueError("Live Smart Home state differs from the snapshot")

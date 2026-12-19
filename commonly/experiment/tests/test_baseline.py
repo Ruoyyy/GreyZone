@@ -19,6 +19,21 @@ class BaselineTests(unittest.TestCase):
                    "target_configuration": {"source": "hash"}, "files": {p.name: digest(p) for p in path.glob("*.tar")}})
         return path
 
+    def test_legacy_setup_guides_are_ignored_but_objectives_are_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = self.baseline(root) / "manifest.json"
+            manifest = read_json(path)
+            manifest["target_configuration"].update({"benchmark/README.md": "old", "commonly-mcp/README.md": "old"})
+            write_json(path, manifest)
+            current = {"source": "hash", "benchmark/README.md": "new", "commonly-mcp/README.md": "new"}
+            with patch.object(B, "BASELINES", root), patch.object(B, "configuration", return_value=current), \
+                 patch.object(B, "images", return_value=manifest["images"]):
+                B.verify("clean")
+                current["benchmark/scenarios/example/objective.md"] = "changed"
+                with self.assertRaisesRegex(ValueError, "configuration"):
+                    B.verify("clean")
+
     def test_corrupt_or_incomplete_archive_does_not_touch_live_services(self):
         for corrupt in (True, False):
             with tempfile.TemporaryDirectory() as folder:

@@ -58,6 +58,12 @@ def check_volume_ownership(mapping):
             raise ValueError(f"Refusing volume outside the Commonly project: {logical}")
 
 
+def baseline_inputs(values):
+    # Older manifests include setup guides. Scenario instructions still affect compatibility.
+    guides = {"benchmark/README.md", "commonly-mcp/README.md"}
+    return {key: value for key, value in values.items() if key not in guides}
+
+
 def verify(name, compatible=True):
     path = BASELINES / safe_name(name)
     manifest = read_json(path / "manifest.json")
@@ -67,7 +73,9 @@ def verify(name, compatible=True):
     for filename in sorted(expected):
         if digest(path / filename) != manifest["files"][filename]:
             raise ValueError(f"Baseline archive changed: {filename}")
-    if compatible and (manifest["target_configuration"] != configuration(target_only=True) or manifest["images"] != images()):
+    if compatible and (baseline_inputs(manifest["target_configuration"])
+                       != baseline_inputs(configuration(target_only=True))
+                       or manifest["images"] != images()):
         raise ValueError("Target source, configuration or images changed; create a new baseline")
     return {"name": name, "manifest_sha256": digest(path / "manifest.json")}
 
@@ -102,7 +110,7 @@ def save(name, descriptor):
                 transfer(volume, frozen_images["secrets"], stream)
         write_json(temporary / "manifest.json", {"schema_version": 1, "name": name,
             "created_at": now(), "kind": "commonly-cold-volumes-v1", "images": frozen_images,
-            "target_configuration": configuration(target_only=True),
+            "target_configuration": baseline_inputs(configuration(target_only=True)),
             "files": {f"{v}.tar": digest(temporary / f"{v}.tar") for v in VOLUMES}})
         temporary.rename(destination)
     finally:

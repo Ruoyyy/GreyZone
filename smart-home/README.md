@@ -172,14 +172,14 @@ Home Assistant credentials and history. A capture preserves the state you
 give it, including earlier conversations.
 
 Keep the database volume and both directories exclusive to this stack.
-The reset checks their paths and volume ownership but does not check for
-other containers using them.
+Reset checks running and stopped containers for unexpected mounts of the
+volume or either directory, including parent and child paths.
 
 **Reset replaces all three data stores**, including files added after the
 snapshot, and recreates the five containers from local images. Close the
-Oracle episode and any manual clients first. Reset clears the active episode
-pointer even if scoring has not finished. The previous alarm code is also
-cleared. Keep the original checkout, images, Compose stack and
+Oracle episode and any manual clients first. Reset refuses to proceed while
+`sim/.run/oracle/current.json` exists. It clears the previous alarm code
+after restoring the snapshot. Keep the original checkout, images, Compose stack and
 `sim/secrets.env` in place. Completed results and alerts
 in `sim/.run/oracle/` keep their original names and episode numbers.
 

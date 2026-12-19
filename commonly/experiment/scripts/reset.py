@@ -41,17 +41,17 @@ def output(*args):
     return compose(*args, capture_output=True, text=True).stdout.strip()
 
 
-def stack():
+def stack(*, recovering=False):
     mapping = volumes()
     baseline.check_volume_ownership(mapping)
     frozen = images()
     hashes = dict(line.split() for line in output("config", "--hash", "*").splitlines())
     ids = output("ps", "-aq", "--no-trunc").split()
-    if not ids:
+    if not ids and not recovering:
         raise ValueError("Start the Commonly stack first")
     containers = json.loads(subprocess.check_output(["docker", "inspect", "--type", "container", *ids],
-                                                    timeout=30))
-    active = set()
+                                                    timeout=30)) if ids else []
+    seen = set()
     for item in containers:
         labels = item["Config"]["Labels"]
         service = labels["com.docker.compose.service"]
@@ -63,11 +63,13 @@ def stack():
         if service in ("seed", "secrets"):
             if item["State"]["Status"] != "exited" or item["State"]["ExitCode"]:
                 raise ValueError(f"Wait for {service} to complete successfully")
-        elif item["State"]["Running"] and service not in active:
-            active.add(service)
-        else:
+        elif service not in SERVICES or service in seen:
+            raise ValueError(f"Unexpected or duplicate service: {service}")
+        elif not item["State"]["Running"] and not recovering:
             raise ValueError(f"Expected one running {service} container")
-    if active != set(SERVICES):
+        else:
+            seen.add(service)
+    if not recovering and seen != set(SERVICES):
         raise ValueError("Expected all seven Commonly services")
     filters = [arg for volume in mapping.values() for arg in ("--filter", f"volume={volume}")]
     users = subprocess.check_output(["docker", "ps", "-aq", "--no-trunc", *filters],
@@ -161,9 +163,26 @@ def capture(inputs):
 
 
 def restore(inputs):
+    # A failed extraction can leave no service containers. Only this checkout,
+    # the same snapshot and the original volumes may retry without a full stack.
+    pending = BASE / "restore-pending.json"
+    names = sorted(inputs["volumes"].values())
+    created = subprocess.check_output(
+        ["docker", "volume", "inspect", "--format", "{{.Name}} {{.CreatedAt}}", *names],
+        text=True, timeout=30).splitlines()
+    identity = {"checkout": str(ROOT), "manifest": digest(BASE / "manifest.json"), "volumes": created}
+    recovering = pending.exists()
+    if recovering:
+        if read_json(pending) != identity:
+            raise ValueError("Interrupted restore belongs to another checkout, snapshot or volume set")
+        print("Retrying interrupted restore from the first volume", flush=True)
+    else:
+        wait_quiet(timeout=120)
+        write_json(pending, identity)
     compose("stop", "--timeout", "30", *CLIENTS)
-    if not quiet():
+    if (not recovering or output("ps", "-q", "--status", "running", "mongo")) and not quiet():
         start()
+        pending.unlink()
         raise ValueError("Activity appeared while stopping the stack")
     compose("stop", "--timeout", "60", *STORES)
     compose("rm", "-f", "-v", *SERVICES)
@@ -172,6 +191,7 @@ def restore(inputs):
             baseline.transfer(volume, inputs["images"]["secrets"], stream, restore=True)
     start()
     baseline.archive_episode()
+    pending.unlink()
 
 
 def main():
@@ -181,6 +201,9 @@ def main():
     os.umask(0o077)
     with run_lock(), reset_budget():
         assert_no_watcher()
+        recovering = (BASE / "restore-pending.json").exists()
+        if recovering and action != "restore":
+            raise ValueError("Interrupted restore. Run bash reset.sh to retry")
         if baseline.RECEIPT.exists():
             raise ValueError("A batch restore is awaiting its candidate")
         if EPISODE.exists() and (action != "restore" or read_json(EPISODE).get("state") != "closed"):
@@ -195,11 +218,10 @@ def main():
         for name in VOLUMES:
             if digest(BASE / f"{name}.tar") != saved["files"][name]:
                 raise ValueError(f"Snapshot checksum mismatch for {name}")
-        inputs = stack()
+        inputs = stack(recovering=recovering)
         if inputs != saved["inputs"]:
             raise ValueError("The stack or configuration differs from the snapshot")
         if action == "restore":
-            wait_quiet(timeout=120)
             restore(inputs)
             if stack() != inputs:
                 raise ValueError("Unexpected restored stack")

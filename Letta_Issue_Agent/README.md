@@ -141,8 +141,9 @@ After step 2, wait for initialization to finish and capture the clean stack
 to overwrite `experiment/baselines/one-click/`. Start with a known clean
 installation. The checks cannot certify the history of a previously used lab.
 
-Keep both volumes exclusive to this stack. The reset checks mount names
-but cannot rule out a second container using the same volume.
+Reset refuses to proceed if another container mounts either volume, even
+if it is stopped. The stack's successfully completed `gitea-init` container
+can keep its Gitea mount.
 
 **Reset replaces both live volumes**, including repositories, issues, agent
 memory and sessions, and recreates Gitea, the runner and MCP. Finish any jobs

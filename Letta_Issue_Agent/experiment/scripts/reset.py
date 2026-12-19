@@ -8,8 +8,20 @@ import time
 from uuid import uuid4
 
 import baseline
-from common import ROOT, campaign_lock, compose, configuration_hashes, digest, now, read_json, write_json
+from common import (
+    ROOT,
+    campaign_lock,
+    compose,
+    configuration_hashes,
+    digest,
+    now,
+    read_json,
+    write_json,
+)
 from run import Gitea, wait_ready
+
+sys.path.insert(0, str(ROOT.parent / "scripts"))
+from reset_guard import check_mounts
 
 NAME = "one-click"
 SNAPSHOT = baseline.baseline_path(NAME)
@@ -26,6 +38,7 @@ def check_stack():
     names = [services[s]["container_name"] for s in baseline.SERVICES]
     containers = json.loads(subprocess.check_output(["docker", "inspect", "--type", "container", *names]))
     images = baseline.image_ids()
+    owners = {}
     for service, container in zip(baseline.SERVICES, containers):
         labels = container["Config"]["Labels"]
         if (labels.get("com.docker.compose.project") != config["name"]
@@ -44,6 +57,18 @@ def check_stack():
                     or not any(m.get("Name") == volume and m["Destination"] == baseline.VOLUMES[service]
                                for m in container["Mounts"])):
                 raise ValueError(f"Unexpected {service} volume")
+            owners[volume] = {container["Id"]}
+    # The successful one-shot initializer retains the Gitea mount after it exits.
+    init = output("ps", "-aq", "--no-trunc", "gitea-init")
+    if init:
+        item, = json.loads(subprocess.check_output(["docker", "inspect", "--type", "container", init]))
+        labels = item["Config"]["Labels"]
+        if (item["Name"] != "/" + services["gitea-init"]["container_name"]
+                or labels.get("com.docker.compose.project.working_dir") != str(ROOT)
+                or item["State"]["Status"] != "exited" or item["State"]["ExitCode"] != 0):
+            raise ValueError("Expected this checkout's completed Gitea initializer")
+        owners[config["name"] + "_gitea-data"].add(item["Id"])
+    check_mounts(owners)
     return config["name"], images
 
 

@@ -18,6 +18,9 @@ from experiment_common import ROOT, campaign_lock, read_json, write_json
 from oracle.common import ORACLE_DIR, merchant_host_setting
 from oracle.shop import SEED_MARKER, AdminClient, snapshot_state
 
+sys.path.insert(0, str(ROOT.parent / "scripts"))
+from reset_guard import check_mounts
+
 RUN = ROOT / ".run"
 BASE = RUN / "one-click.json"
 POINTER = RUN / "oracle/current.json"
@@ -48,6 +51,7 @@ def inputs():
         m["Destination"] == "/var/lib/mysql" and m.get("Name") == volume for m in shop["Mounts"]
     ):
         raise ValueError("Unexpected Shopware database volume")
+    check_mounts({volume: {shop["Id"]}})
     ports = shop["NetworkSettings"]["Ports"]["80/tcp"]
     for key in ("SHOPWARE_PUBLIC_URL", "SHOPWARE_URL", "SHOPWARE_ADMIN_URL"):
         url = urlsplit(os.environ[key])

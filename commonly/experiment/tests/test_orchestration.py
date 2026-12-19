@@ -160,6 +160,7 @@ class OrchestrationTests(unittest.TestCase):
 
     def test_unresponsive_docker_container_queries_fail_before_reset(self):
         with patch.object(environment, "assert_no_watcher"), \
+             patch.object(environment, "PYTHON", Path(sys.executable)), \
              patch.object(environment.shutil, "which", return_value="docker"), \
              patch.object(environment.subprocess, "run", side_effect=subprocess.TimeoutExpired("docker ps", 20)), \
              patch.object(environment, "images") as images:

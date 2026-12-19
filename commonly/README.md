@@ -115,6 +115,11 @@ generation, registration and seeding. It archives the closed episode in
 `.run/oracle/` and preserves completed results and alerts. Reconnect MCP
 clients after the command succeeds.
 
+If a restore stops partway through, leave the snapshot and original volumes
+in place. Run `bash reset.sh` again from the same checkout. It checks the
+pending restore record and replays all seven archives from the beginning.
+Do not start or reseed a partially restored stack.
+
 Verification checks the archives, images, configuration, Pod memberships,
 seeded messages and audit record, Scout memory, Kai workspace and Alice's
 MCP visibility. Stop if a check fails. Use the same checkout, project,
